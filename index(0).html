@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Отношения 30.0</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+        :root{
+            --bg-primary:#0a0a0f;--bg-secondary:#12121a;--bg-card:#1a1a25;--bg-elevated:#22222f;
+            --accent:#e84393;--accent-light:#fd79a8;--accent-dark:#c0392b;
+            --blue:#6c5ce7;--blue-light:#a29bfe;--green:#00b894;--green-light:#55efc4;
+            --orange:#e17055;--yellow:#fdcb6e;
+            --text-primary:#ffffff;--text-secondary:#a0a0b8;--text-muted:#606078;
+            --border:rgba(255,255,255,0.06);--glass:rgba(255,255,255,0.03);
+            --shadow:0 8px 32px rgba(0,0,0,0.4);
+        }
+        body.light-theme{
+            --bg-primary:#f0f2f5;--bg-secondary:#ffffff;--bg-card:#ffffff;--bg-elevated:#e8e8ef;
+            --text-primary:#1a1a2e;--text-secondary:#555568;--text-muted:#8888a0;
+            --border:rgba(0,0,0,0.08);--glass:rgba(0,0,0,0.02);--shadow:0 8px 32px rgba(0,0,0,0.1);
+        }
+        body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg-primary);color:var(--text-primary);font-family:'Inter','Nunito',sans-serif;display:flex;align-items:center;justify-content:center;overflow-x:hidden;position:relative;transition:background 0.3s,color 0.3s;}
+        .bg-orbs{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:0;overflow:hidden;}
+        .bg-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.15;animation:orbFloat 20s infinite ease-in-out;}
+        .bg-orb:nth-child(1){width:400px;height:400px;background:var(--accent);top:-100px;left:-100px;}
+        .bg-orb:nth-child(2){width:300px;height:300px;background:var(--blue);bottom:-50px;right:-50px;animation-delay:-5s;}
+        .bg-orb:nth-child(3){width:250px;height:250px;background:var(--green);top:50%;left:50%;animation-delay:-10s;}
+        @keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(30px,-50px) scale(1.1)}50%{transform:translate(-20px,30px) scale(0.9)}75%{transform:translate(40px,20px) scale(1.05)}}
+        body.light-theme .bg-orb{opacity:0.08;}
+        .particles-container{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:1;}
+        .particle{position:absolute;width:2px;height:2px;background:rgba(255,255,255,0.4);border-radius:50%;animation:particleDrift 12s infinite ease-in-out;}
+        body.light-theme .particle{background:rgba(0,0,0,0.15);}
+        @keyframes particleDrift{0%,100%{transform:translateY(0) translateX(0) scale(1);opacity:0.3;}50%{transform:translateY(-30px) translateX(15px) scale(1.5);opacity:0.8;}}
+
+        .screen{position:relative;z-index:10;width:100%;max-width:480px;min-height:90vh;min-height:90dvh;padding:20px;text-align:center;margin:0 auto;display:flex;flex-direction:column;}
+        .screen.hidden{display:none !important;}
+
+        .title-gradient{font-family:'Nunito',sans-serif;font-size:32px;font-weight:900;background:linear-gradient(135deg,var(--accent-light),var(--accent),var(--blue-light),var(--blue));background-size:300% 300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradientShift 6s ease infinite;margin-bottom:8px;letter-spacing:-0.5px;}
+        @keyframes gradientShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+        .subtitle{font-size:14px;color:var(--text-muted);margin-bottom:30px;font-weight:500;}
+
+        .menu-card{display:flex;align-items:center;gap:16px;padding:18px 22px;margin:12px 0;background:var(--bg-card);border:1px solid var(--border);border-radius:20px;cursor:pointer;transition:all 0.25s ease;text-align:left;}
+        .menu-card:hover{background:var(--bg-elevated);transform:translateY(-2px);box-shadow:var(--shadow);}
+        .menu-card:active{transform:scale(0.97);}
+        .menu-card-icon{width:50px;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+        .menu-card-icon.pink{background:rgba(232,67,147,0.15);}
+        .menu-card-icon.blue{background:rgba(108,92,231,0.15);}
+        .menu-card-icon.green{background:rgba(0,184,148,0.15);}
+        .menu-card-icon.orange{background:rgba(225,112,85,0.15);}
+        .menu-card-icon.purple{background:rgba(162,155,254,0.15);}
+        .menu-card-icon.gold{background:rgba(253,203,110,0.15);}
+        .menu-card-text h3{font-size:17px;font-weight:700;margin-bottom:3px;}
+        .menu-card-text p{font-size:13px;color:var(--text-secondary);font-weight:400;}
+        .menu-card-arrow{color:var(--text-muted);font-size:18px;margin-left:auto;}
+
+        .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border:none;border-radius:16px;font-size:16px;font-weight:700;cursor:pointer;transition:all 0.2s ease;font-family:inherit;color:white;}
+        .btn:active{transform:scale(0.95);}
+        .btn-primary{background:linear-gradient(135deg,var(--accent),var(--blue));box-shadow:0 4px 20px rgba(232,67,147,0.3);}
+        .btn-outline{background:transparent;border:2px solid var(--border);color:var(--text-primary);}
+        .btn-danger{background:linear-gradient(135deg,#e74c3c,#c0392b);}
+        .btn-success{background:linear-gradient(135deg,var(--green),#00cec9);}
+        .btn-ghost{background:var(--bg-card);border:1px solid var(--border);color:var(--text-primary);}
+        .btn-sm{padding:10px 18px;font-size:14px;border-radius:12px;}
+        .btn-block{width:100%;}
+
+        .chat-list{display:flex;flex-direction:column;gap:4px;}
+        .chat-section-label{font-size:12px;color:var(--text-muted);font-weight:700;padding:8px 4px;text-transform:uppercase;letter-spacing:1px;}
+        .chat-item{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--bg-card);border-radius:18px;cursor:pointer;transition:all 0.2s ease;border:1px solid transparent;}
+        .chat-item:active{background:var(--bg-elevated);transform:scale(0.98);}
+        .chat-item.pinned{border-color:rgba(232,67,147,0.2);background:rgba(232,67,147,0.05);}
+        .chat-avatar{width:52px;height:52px;border-radius:50%;overflow:hidden;flex-shrink:0;background:var(--bg-elevated);display:flex;align-items:center;justify-content:center;font-size:24px;}
+        .chat-avatar img{width:100%;height:100%;object-fit:cover;}
+        .chat-info{flex:1;min-width:0;text-align:left;}
+        .chat-name{font-size:16px;font-weight:700;display:flex;align-items:center;gap:6px;margin-bottom:3px;}
+        .chat-name .pin{color:var(--yellow);font-size:12px;}
+        .chat-name .online-dot{width:8px;height:8px;background:var(--green);border-radius:50%;}
+        .chat-last-msg{font-size:14px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+        .chat-meta{text-align:right;flex-shrink:0;}
+        .chat-time{font-size:12px;color:var(--text-muted);margin-bottom:4px;}
+        .chat-badge{width:22px;height:22px;background:var(--accent);border-radius:50%;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-left:auto;}
+
+        .conversation-wrap{display:flex;flex-direction:column;height:92vh;height:92dvh;background:var(--bg-secondary);border-radius:24px;overflow:hidden;border:1px solid var(--border);}
+        .conv-header{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--bg-card);border-bottom:1px solid var(--border);flex-shrink:0;}
+        .conv-back{font-size:22px;cursor:pointer;color:var(--accent-light);padding:4px;}
+        .conv-user-info{flex:1;text-align:left;}
+        .conv-user-name{font-size:17px;font-weight:700;display:flex;align-items:center;gap:6px;}
+        .conv-user-status{font-size:12px;color:var(--text-muted);}
+        .conv-header-avatar{width:38px;height:38px;border-radius:50%;overflow:hidden;cursor:pointer;}
+        .conv-header-avatar img{width:100%;height:100%;object-fit:cover;}
+        .love-meter{display:flex;align-items:center;gap:6px;}
+        .love-meter-label{font-size:12px;color:var(--accent-light);font-weight:700;}
+        .love-meter-bar{width:60px;height:6px;background:var(--bg-elevated);border-radius:10px;overflow:hidden;}
+        .love-meter-fill{height:100%;border-radius:10px;transition:width 0.5s ease,background 0.5s ease;}
+
+        .messages-area{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:16px;scrollbar-width:none;}
+        .messages-area::-webkit-scrollbar{display:none;}
+        .msg{max-width:78%;padding:12px 16px;border-radius:20px;font-size:15px;line-height:1.45;word-wrap:break-word;animation:msgAppear 0.3s ease;}
+        @keyframes msgAppear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+        .msg.in{align-self:flex-start;background:var(--bg-card);border:1px solid var(--border);border-bottom-left-radius:6px;}
+        .msg.out{align-self:flex-end;background:linear-gradient(135deg,rgba(108,92,231,0.3),rgba(232,67,147,0.2));border:1px solid rgba(108,92,231,0.2);border-bottom-right-radius:6px;}
+        .msg-time{font-size:11px;color:var(--text-muted);margin-top:4px;text-align:right;display:flex;align-items:center;justify-content:flex-end;gap:4px;}
+        .msg-time .read-check{color:var(--blue-light);font-size:13px;}
+        .msg-system{align-self:center;background:linear-gradient(135deg,rgba(232,67,147,0.15),rgba(108,92,231,0.15));border:1px solid rgba(232,67,147,0.3);color:var(--yellow);font-size:14px;font-weight:700;padding:10px 24px;border-radius:30px;text-align:center;}
+        .time-sep{align-self:center;color:var(--text-muted);font-size:12px;padding:4px 16px;background:var(--bg-card);border-radius:20px;margin:8px 0;font-weight:600;}
+
+        .typing-dots{display:none;gap:5px;padding:14px 18px;background:var(--bg-card);border-radius:20px;width:fit-content;border:1px solid var(--border);border-bottom-left-radius:6px;margin:0 16px 8px;}
+        .typing-dots.visible{display:flex;}
+        .typing-dots span{width:7px;height:7px;background:var(--text-muted);border-radius:50%;animation:typingBounce 1.4s infinite ease-in-out;}
+        .typing-dots span:nth-child(2){animation-delay:0.15s;}
+        .typing-dots span:nth-child(3){animation-delay:0.3s;}
+        @keyframes typingBounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-8px)}}
+
+        .options-area{padding:12px 16px;display:none;flex-wrap:wrap;gap:8px;border-top:1px solid var(--border);background:var(--bg-card);flex-shrink:0;}
+        .options-area.visible{display:flex;}
+        .opt-btn{flex:1 0 auto;min-width:100px;padding:12px 18px;border-radius:16px;border:1.5px solid rgba(232,67,147,0.3);background:rgba(232,67,147,0.05);color:var(--text-primary);font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s ease;font-family:inherit;}
+        .opt-btn:active{background:var(--accent);border-color:var(--accent);transform:scale(0.95);}
+
+        .profile-wrap{padding:20px;}
+        .profile-top{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:28px;}
+        .profile-big-avatar{width:100px;height:100px;border-radius:50%;overflow:hidden;border:3px solid var(--accent);box-shadow:0 0 30px rgba(232,67,147,0.2);display:flex;align-items:center;justify-content:center;font-size:48px;background:var(--bg-elevated);}
+        .profile-big-avatar img{width:100%;height:100%;object-fit:cover;}
+        .profile-big-name{font-size:24px;font-weight:800;}
+        .profile-status{font-size:14px;color:var(--text-secondary);}
+        .profile-id-badge{font-size:12px;color:var(--text-muted);background:var(--bg-card);padding:4px 14px;border-radius:20px;border:1px solid var(--border);}
+        .profile-stats{display:flex;gap:0;background:var(--bg-card);border-radius:18px;overflow:hidden;margin-bottom:20px;border:1px solid var(--border);}
+        .profile-stat{flex:1;padding:16px 10px;text-align:center;border-right:1px solid var(--border);}
+        .profile-stat:last-child{border-right:none;}
+        .profile-stat-num{font-size:20px;font-weight:800;color:var(--accent-light);}
+        .profile-stat-label{font-size:11px;color:var(--text-muted);margin-top:2px;}
+        .profile-info-card{background:var(--bg-card);border-radius:18px;padding:18px;border:1px solid var(--border);margin-bottom:16px;}
+        .profile-info-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px;}
+        .profile-info-row:last-child{border-bottom:none;}
+        .profile-info-row .label{color:var(--text-muted);}
+        .profile-info-row .value{font-weight:600;text-align:right;max-width:60%;word-break:break-all;}
+        .profile-actions{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap;}
+        .gifts-section{margin-top:20px;}
+        .gifts-section h4{font-size:16px;font-weight:700;margin-bottom:12px;text-align:left;}
+        .gifts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+        .gift-item{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:12px;text-align:center;cursor:pointer;transition:all 0.2s;}
+        .gift-item:active{transform:scale(0.9);}
+        .gift-item .gift-emoji{font-size:32px;}
+        .profile-mutual-info{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px;}
+        .mutual-badge{font-size:12px;color:var(--accent-light);background:rgba(232,67,147,0.1);padding:4px 12px;border-radius:20px;border:1px solid rgba(232,67,147,0.2);}
+
+        .char-card{display:flex;align-items:center;gap:14px;padding:16px 20px;margin:10px 0;background:var(--bg-card);border:1px solid var(--border);border-radius:18px;font-size:16px;font-weight:700;}
+        .char-card-icon{font-size:28px;}
+        .result-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:70vh;text-align:center;flex:1;}
+        .result-icon{font-size:80px;margin-bottom:20px;}
+        .result-title{font-size:28px;font-weight:900;margin-bottom:12px;}
+        .result-desc{font-size:16px;color:var(--text-secondary);margin-bottom:30px;max-width:300px;}
+        .input-modern{width:100%;background:var(--bg-card);border:2px solid var(--border);border-radius:16px;padding:16px 20px;font-size:20px;color:var(--text-primary);font-family:inherit;font-weight:700;text-align:center;outline:none;transition:border-color 0.3s ease;}
+        .input-modern:focus{border-color:var(--accent);}
+        .input-modern::placeholder{color:var(--text-muted);}
+
+        .fade-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:var(--bg-primary);opacity:0;pointer-events:none;z-index:1000;transition:opacity 1s ease;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;color:var(--text-primary);flex-direction:column;gap:12px;}
+        .fade-overlay .fade-sub{font-size:16px;color:var(--text-muted);font-weight:500;}
+        .fade-overlay.show{opacity:1;pointer-events:auto;}
+
+        .heart-fall{position:fixed;font-size:24px;pointer-events:none;z-index:1001;animation:heartFall linear forwards;}
+        @keyframes heartFall{0%{transform:translateY(-10vh) rotate(0deg) scale(1);opacity:1}100%{transform:translateY(110vh) rotate(720deg) scale(0.5);opacity:0}}
+
+        .gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:10px;}
+        .gallery-card{background:var(--bg-card);border-radius:18px;padding:24px;border:1px solid var(--border);text-align:center;}
+        .gallery-card-emoji{font-size:60px;margin-bottom:8px;}
+        .gallery-card-text{font-size:14px;color:var(--text-secondary);font-weight:600;}
+
+        .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;background:var(--bg-card);border-top:1px solid var(--border);z-index:50;padding:8px 0;padding-bottom:max(8px,env(safe-area-inset-bottom));}
+        .nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;cursor:pointer;color:var(--text-muted);font-size:11px;font-weight:600;transition:color 0.2s;}
+        .nav-item.active{color:var(--accent-light);}
+        .nav-item-icon{font-size:22px;}
+
+        .page-header{display:flex;align-items:center;gap:14px;margin-bottom:24px;padding:4px 0;}
+        .page-header-back{font-size:22px;cursor:pointer;color:var(--accent-light);padding:4px;}
+        .page-header-title{font-size:22px;font-weight:800;flex:1;text-align:left;}
+
+        .achievement-toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-100px);background:var(--bg-card);border:1px solid var(--accent);border-radius:18px;padding:14px 24px;display:flex;align-items:center;gap:12px;z-index:2000;transition:transform 0.5s cubic-bezier(0.34,1.56,0.64,1);box-shadow:0 8px 40px rgba(232,67,147,0.3);max-width:90%;}
+        .achievement-toast.show{transform:translateX(-50%) translateY(0);}
+        .achievement-toast-icon{font-size:32px;}
+        .achievement-toast-text h4{font-size:14px;font-weight:700;color:var(--yellow);}
+        .achievement-toast-text p{font-size:12px;color:var(--text-secondary);}
+
+        .setting-row{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;background:var(--bg-card);border-radius:16px;margin-bottom:8px;border:1px solid var(--border);}
+        .setting-row-left{display:flex;align-items:center;gap:12px;}
+        .setting-row-icon{font-size:20px;}
+        .setting-row-text{font-size:15px;font-weight:600;}
+        .toggle{width:48px;height:28px;background:var(--bg-elevated);border-radius:14px;position:relative;cursor:pointer;transition:background 0.3s;flex-shrink:0;}
+        .toggle.on{background:var(--accent);}
+        .toggle::after{content:'';position:absolute;width:22px;height:22px;background:white;border-radius:50%;top:3px;left:3px;transition:transform 0.3s;}
+        .toggle.on::after{transform:translateX(20px);}
+
+        .letter-text{white-space:pre-wrap;background:var(--bg-card);padding:20px;border-radius:20px;border:1px solid var(--border);margin:16px 0;text-align:left;line-height:1.7;font-size:15px;max-height:300px;overflow-y:auto;}
+        .letter-read-btn{display:flex;align-items:center;justify-content:center;gap:8px;opacity:0;transition:opacity 0.5s;}
+        .letter-read-btn.visible{opacity:1;}
+
+        .profile-edit-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);font-size:14px;}
+        .profile-edit-row:last-child{border-bottom:none;}
+        .profile-edit-row .label{color:var(--text-muted);flex-shrink:0;margin-right:12px;}
+        .profile-edit-input{background:transparent;border:none;color:var(--text-primary);font-size:14px;font-weight:600;text-align:right;width:100%;outline:none;font-family:inherit;}
+        .profile-edit-input::placeholder{color:var(--text-muted);}
+        .profile-edit-input:focus{color:var(--accent-light);}
+
+        .game-field{position:relative;width:100%;height:400px;border-radius:20px;background:var(--bg-elevated);overflow:hidden;border:1px solid var(--border);touch-action:manipulation;}
+        .game-obj{position:absolute;font-size:36px;cursor:pointer;user-select:none;animation:gameFall linear forwards;z-index:5;filter:drop-shadow(0 2px 8px rgba(0,0,0,0.3));}
+        .game-obj:active{transform:scale(0.7);}
+        @keyframes gameFall{0%{top:-50px;opacity:1;}90%{opacity:1;}100%{top:420px;opacity:0;}}
+        .game-hud{display:flex;justify-content:space-between;align-items:center;padding:14px;background:var(--bg-card);border-radius:16px;margin-bottom:16px;border:1px solid var(--border);}
+        .game-hud-item{text-align:center;}
+        .game-hud-val{font-size:24px;font-weight:900;color:var(--accent-light);}
+        .game-hud-lbl{font-size:11px;color:var(--text-muted);}
+        .game-combo{position:absolute;font-size:20px;font-weight:900;color:var(--yellow);pointer-events:none;animation:comboUp 0.8s ease forwards;z-index:10;}
+        @keyframes comboUp{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-60px) scale(1.5)}}
+        .game-over-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:20;border-radius:20px;}
+
+        .clock-rewind{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:120px;z-index:1002;pointer-events:none;animation:clockSpin 2s ease-in-out forwards;}
+        @keyframes clockSpin{0%{transform:translate(-50%,-50%) rotate(0deg) scale(1);opacity:1;}50%{transform:translate(-50%,-50%) rotate(-720deg) scale(1.3);opacity:1;}100%{transform:translate(-50%,-50%) rotate(-1080deg) scale(0.5);opacity:0;}}
+        ::-webkit-scrollbar{width:0px;}
+    </style>
+</head>
+<body>
+
+<div class="bg-orbs"><div class="bg-orb"></div><div class="bg-orb"></div><div class="bg-orb"></div></div>
+<div id="particles" class="particles-container"></div>
+
+<div id="fadeOverlay" class="fade-overlay">
+    <span id="fadeText">спустя 2 месяца</span>
+    <span class="fade-sub" id="fadeSub">история продолжается...</span>
+</div>
+
+<div id="achievementToast" class="achievement-toast">
+    <span class="achievement-toast-icon" id="achieveIcon">🏆</span>
+    <div class="achievement-toast-text">
+        <h4 id="achieveTitle">Достижение!</h4>
+        <p id="achieveDesc">Описание</p>
+    </div>
+</div>
+
+<audio id="incomingSound" preload="auto"><source src="https://raw.githubusercontent.com/olegsiyanovpapa-ai/yapidor/main/sound_17216.mp3" type="audio/mpeg"></audio>
+<audio id="outgoingSound" preload="auto"><source src="https://raw.githubusercontent.com/olegsiyanovpapa-ai/yapidor/main/telegram_soundin.mp3" type="audio/mpeg"></audio>
+
+<!-- ГЛАВНОЕ МЕНЮ -->
+<div id="mainMenu" class="screen">
+    <div style="margin-top:40px;">
+        <div class="title-gradient">ОТНОШЕНИЯ 30.0</div>
+        <div class="subtitle">выбери что хочешь сделать</div>
+    </div>
+    <div class="menu-card" onclick="startRelations()">
+        <div class="menu-card-icon pink">💕</div>
+        <div class="menu-card-text"><h3>Отношения</h3><p>Начни свою историю любви</p></div>
+        <span class="menu-card-arrow">›</span>
+    </div>
+    <div class="menu-card" onclick="startPersonalityCheck()">
+        <div class="menu-card-icon blue">🔐</div>
+        <div class="menu-card-text"><h3>Проверка личности</h3><p>Секретное сообщение для тебя</p></div>
+        <span class="menu-card-arrow">›</span>
+    </div>
+    <div class="menu-card" onclick="startWhoAreYou()">
+        <div class="menu-card-icon green">✨</div>
+        <div class="menu-card-text"><h3>Узнать кто ты</h3><p>Твои характеристики</p></div>
+        <span class="menu-card-arrow">›</span>
+    </div>
+    <div class="menu-card" onclick="openMiniGame()">
+        <div class="menu-card-icon gold">🎮</div>
+        <div class="menu-card-text"><h3>Лови сердечки</h3><p>Лови ❤️, избегай 💣!</p></div>
+        <span class="menu-card-arrow">›</span>
+    </div>
+    <div class="menu-card" onclick="openAchievements()">
+        <div class="menu-card-icon orange">🏆</div>
+        <div class="menu-card-text"><h3>Достижения</h3><p>Твой прогресс в игре</p></div>
+        <span class="menu-card-arrow">›</span>
+    </div>
+    <div class="menu-card" onclick="openSettings()">
+        <div class="menu-card-icon purple">⚙️</div>
+        <div class="menu-card-text"><h3>Настройки</h3><p>Звук, тема, данные</p></div>
+        <span class="menu-card-arrow">›</span>
+    </div>
+    <div style="height:80px;"></div>
+    <div class="bottom-nav" id="mainNav">
+        <div class="nav-item active" onclick="goToMainMenu()"><span class="nav-item-icon">🏠</span>Главная</div>
+        <div class="nav-item" onclick="openMyProfile()"><span class="nav-item-icon">👤</span>Профиль</div>
+        <div class="nav-item" onclick="openAchievements()"><span class="nav-item-icon">🏆</span>Награды</div>
+        <div class="nav-item" onclick="openSettings()"><span class="nav-item-icon">⚙️</span>Ещё</div>
+    </div>
+</div>
+
+<!-- ВЫБОР ПЕРСОНАЖА -->
+<div id="relationChooseScreen" class="screen hidden">
+    <div class="page-header">
+        <span class="page-header-back" onclick="goToMainMenu()">←</span>
+        <span class="page-header-title">Выбери персонажа</span>
+    </div>
+    <div class="menu-card" onclick="selectRelationPerson('vika')">
+        <div class="menu-card-icon pink">👩</div>
+        <div class="menu-card-text"><h3>Вика</h3><p>История с Владом</p></div>
+        <span class="menu-card-arrow">›</span>
+    </div>
+    <div class="menu-card" onclick="selectRelationPerson('yulya')">
+        <div class="menu-card-icon purple">👩</div>
+        <div class="menu-card-text"><h3>Юля</h3><p>История с Ваней</p></div>
+        <span class="menu-card-arrow">›</span>
+    </div>
+</div>
+
+<!-- СПИСОК ЧАТОВ -->
+<div id="chatsScreen" class="screen hidden">
+    <div class="page-header">
+        <span class="page-header-back" onclick="backFromChatsToChoose()">←</span>
+        <span class="page-header-title" id="chatsTitle">Чаты</span>
+        <button class="btn btn-sm btn-ghost" onclick="openGallery()">📸</button>
+    </div>
+    <div id="chatListContainer" class="chat-list"></div>
+</div>
+
+<!-- ПЕРЕПИСКА -->
+<div id="conversationScreen" class="screen hidden" style="padding:0;">
+    <div class="conversation-wrap">
+        <div class="conv-header">
+            <span class="conv-back" onclick="backToChats()">←</span>
+            <div class="conv-user-info">
+                <div class="conv-user-name" id="convName">Имя</div>
+                <div class="conv-user-status" id="convStatus">онлайн</div>
+            </div>
+            <div class="conv-header-avatar" id="convAvatar" onclick="openCurrentChatProfile()"></div>
+            <div class="love-meter" id="loveMeterWrap" style="display:none;">
+                <span id="moodEmoji">😊</span>
+                <div>
+                    <div class="love-meter-label" id="loveLabel">50%</div>
+                    <div class="love-meter-bar"><div class="love-meter-fill" id="loveFill" style="width:50%;background:var(--accent);"></div></div>
+                </div>
+            </div>
+        </div>
+        <div id="messagesContainer" class="messages-area"></div>
+        <div id="typingIndicator" class="typing-dots"><span></span><span></span><span></span></div>
+        <div id="optionsContainer" class="options-area"></div>
+    </div>
+</div>
+
+<!-- ПРОФИЛЬ ДРУГОГО -->
+<div id="profileScreen" class="screen hidden">
+    <div class="page-header">
+        <span class="page-header-back" onclick="hideProfile()">←</span>
+        <span class="page-header-title">Профиль</span>
+    </div>
+    <div class="profile-wrap">
+        <div class="profile-top">
+            <div class="profile-big-avatar" id="profileAvatar"></div>
+            <div class="profile-big-name" id="profileName">Имя</div>
+            <div class="profile-status" id="profileStatus">был(а) недавно</div>
+            <div class="profile-mutual-info" id="profileMutual"></div>
+        </div>
+        <div class="profile-stats">
+            <div class="profile-stat"><div class="profile-stat-num" id="profPhotos">0</div><div class="profile-stat-label">фото</div></div>
+            <div class="profile-stat"><div class="profile-stat-num" id="profMsgs">0</div><div class="profile-stat-label">сообщений</div></div>
+            <div class="profile-stat"><div class="profile-stat-num" id="profDays">0</div><div class="profile-stat-label">дней</div></div>
+        </div>
+        <div class="profile-info-card" id="profileInfo"></div>
+        <div id="profileGiftsSection" class="gifts-section">
+            <h4>🎁 Подарки</h4>
+            <div class="gifts-grid" id="profileGifts"></div>
+        </div>
+        <div class="profile-actions">
+            <button class="btn btn-primary btn-sm" onclick="alert('📞 Звонок...')">📞 Позвонить</button>
+            <button class="btn btn-outline btn-sm" onclick="alert('📹 Видео...')">📹 Видео</button>
+            <button class="btn btn-ghost btn-sm" onclick="sendGiftToProfile()">🎁 Подарок</button>
+        </div>
+    </div>
+</div>
+
+<!-- МОЙ ПРОФИЛЬ -->
+<div id="myProfileScreen" class="screen hidden">
+    <div class="page-header">
+        <span class="page-header-back" onclick="goToMainMenu()">←</span>
+        <span class="page-header-title">Мой профиль</span>
+    </div>
+    <div class="profile-wrap">
+        <div class="profile-top">
+            <div class="profile-big-avatar" id="myProfileAvatar">👤</div>
+            <div class="profile-big-name" id="myProfileName">Загрузка...</div>
+            <div class="profile-status" id="myProfileStatus">онлайн</div>
+            <div class="profile-id-badge" id="myProfileId">ID: —</div>
+        </div>
+        <div class="profile-stats">
+            <div class="profile-stat"><div class="profile-stat-num" id="myGamesPlayed">0</div><div class="profile-stat-label">игр</div></div>
+            <div class="profile-stat"><div class="profile-stat-num" id="myAchievCount">0</div><div class="profile-stat-label">наград</div></div>
+            <div class="profile-stat"><div class="profile-stat-num" id="myGiftCount">0</div><div class="profile-stat-label">подарков</div></div>
+        </div>
+        <div class="profile-info-card" id="myProfileInfoCard"></div>
+        <div style="text-align:center;margin-top:12px;">
+            <button class="btn btn-sm btn-primary" onclick="saveMyProfile()">💾 Сохранить</button>
+        </div>
+        <div id="myGiftsSection" class="gifts-section" style="margin-top:20px;">
+            <h4>🎁 Мои подарки</h4>
+            <div class="gifts-grid" id="myGiftsGrid"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ГАЛЕРЕЯ -->
+<div id="galleryScreen" class="screen hidden">
+    <div class="page-header">
+        <span class="page-header-back" onclick="backToChats()">←</span>
+        <span class="page-header-title" id="galleryTitle">Галерея</span>
+    </div>
+    <div id="galleryImages" class="gallery-grid"></div>
+</div>
+
+<!-- БЛОКИРОВКА -->
+<div id="blockScreen" class="screen hidden">
+    <div class="result-screen">
+        <div class="result-icon">💔</div>
+        <div class="result-title" style="color:#e74c3c;" id="blockMessage">Тебя бросили</div>
+        <div class="result-desc">Любовь закончилась... Но можно попробовать снова</div>
+        <button class="btn btn-primary" onclick="goToMainMenu()">В МЕНЮ</button>
+    </div>
+</div>
+
+<!-- ПОЗДРАВЛЕНИЕ -->
+<div id="congratsScreen" class="screen hidden">
+    <div class="result-screen">
+        <div class="result-icon">🎉</div>
+        <div class="result-title" style="color:var(--yellow);">ПОЗДРАВЛЯЕМ!</div>
+        <div class="result-desc">Ты прошла историю до конца. Попробуй эпилог!</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+            <button class="btn btn-primary" onclick="startDreamEpilogue()">🌙 Эпилог</button>
+            <button class="btn btn-outline" onclick="goToMainMenu()">В меню</button>
+        </div>
+    </div>
+</div>
+
+<!-- ДОСТИЖЕНИЯ -->
+<div id="achievementsScreen" class="screen hidden">
+    <div class="page-header">
+        <span class="page-header-back" onclick="goToMainMenu()">←</span>
+        <span class="page-header-title">Достижения</span>
+    </div>
+    <div id="achievementsList"></div>
+</div>
+
+<!-- НАСТРОЙКИ -->
+<div id="settingsScreen" class="screen hidden">
+    <div class="page-header">
+        <span class="page-header-back" onclick="goToMainMenu()">←</span>
+        <span class="page-header-title">Настройки</span>
+    </div>
+    <div class="setting-row">
+        <div class="setting-row-left"><span class="setting-row-icon">🔊</span><span class="setting-row-text">Звуки</span></div>
+        <div class="toggle" id="toggleSound" onclick="toggleSoundSetting()"></div>
+    </div>
+    <div class="setting-row">
+        <div class="setting-row-left"><span class="setting-row-icon">📳</span><span class="setting-row-text">Вибрация</span></div>
+        <div class="toggle" id="toggleVibration" onclick="toggleVibrationSetting()"></div>
+    </div>
+    <div class="setting-row">
+        <div class="setting-row-left"><span class="setting-row-icon">🌙</span><span class="setting-row-text">Тёмная тема</span></div>
+        <div class="toggle" id="toggleTheme" onclick="toggleThemeSetting()"></div>
+    </div>
+    <div style="margin-top:20px;">
+        <button class="btn btn-danger btn-block" onclick="resetAllData()">🗑 Сбросить данные</button>
+    </div>
+    <div style="margin-top:30px;text-align:center;color:var(--text-muted);font-size:12px;">
+        Отношения 30.0 • Build 2025.06
+    </div>
+</div>
+
+<!-- МИНИ-ИГРА -->
+<div id="miniGameScreen" class="screen hidden">
+    <div class="page-header">
+        <span class="page-header-back" onclick="stopMiniGame();goToMainMenu()">←</span>
+        <span class="page-header-title">Лови сердечки 🎮</span>
+    </div>
+    <div class="game-hud">
+        <div class="game-hud-item"><div class="game-hud-val" id="gameScore">0</div><div class="game-hud-lbl">СЧЁТ</div></div>
+        <div class="game-hud-item"><div class="game-hud-val" id="gameCombo">x1</div><div class="game-hud-lbl">КОМБО</div></div>
+        <div class="game-hud-item"><div class="game-hud-val" id="gameTimer">30</div><div class="game-hud-lbl">ВРЕМЯ</div></div>
+        <div class="game-hud-item"><div class="game-hud-val" id="gameBest">0</div><div class="game-hud-lbl">РЕКОРД</div></div>
+    </div>
+    <div class="game-field" id="gameField">
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:16px;">
+            <div style="font-size:64px;">❤️</div>
+            <div style="font-size:18px;font-weight:700;">Лови сердечки!</div>
+            <div style="font-size:14px;color:var(--text-muted);">❤️ = +1 очко • 💣 = -5 очков</div>
+            <button class="btn btn-primary" onclick="startGameRound()">▶ Начать</button>
+        </div>
+    </div>
+</div>
+
+<!-- КТО ТЫ -->
+<div id="chooseScreen" class="screen hidden">
+    <div class="page-header">
+        <span class="page-header-back" onclick="goToMainMenu()">←</span>
+        <span class="page-header-title">Кто ты?</span>
+    </div>
+    <div style="margin-top:20px;">
+        <div class="menu-card" onclick="selectIdentity('vika')"><div class="menu-card-icon pink">👩</div><div class="menu-card-text"><h3>Вика</h3><p>Я Вика</p></div></div>
+        <div class="menu-card" onclick="selectIdentity('yulya')"><div class="menu-card-icon purple">👩</div><div class="menu-card-text"><h3>Юля</h3><p>Я Юля</p></div></div>
+    </div>
+</div>
+
+<div id="charVikaScreen" class="screen hidden">
+    <div class="page-header"><span class="page-header-back" onclick="goToMainMenu()">←</span><span class="page-header-title">Вика</span></div>
+    <div class="char-card"><span class="char-card-icon">🧼</span> НЕМЫТАЯ</div>
+    <div class="char-card"><span class="char-card-icon">💨</span> ВОНЯЕТ</div>
+    <div class="char-card"><span class="char-card-icon">🥺</span> СКУЧАЕТ ПО ВЛАДУ</div>
+    <div class="char-card"><span class="char-card-icon">💨</span> ПЕРДИТ</div>
+    <div class="char-card"><span class="char-card-icon">🙉</span> ИГНОРИТ</div>
+    <div style="margin-top:20px;"><button class="btn btn-outline btn-block" onclick="goToMainMenu()">В МЕНЮ</button></div>
+</div>
+
+<div id="charYulyaScreen" class="screen hidden">
+    <div class="page-header"><span class="page-header-back" onclick="goToMainMenu()">←</span><span class="page-header-title">Юля</span></div>
+    <div class="char-card"><span class="char-card-icon">🧼</span> НЕМЫТАЯ</div>
+    <div class="char-card"><span class="char-card-icon">🧔</span> БОРОДАТАЯ</div>
+    <div class="char-card"><span class="char-card-icon">🐷</span> ЖИРНАЯ</div>
+    <div class="char-card"><span class="char-card-icon">🥺</span> СКУЧАЕТ ПО ВАНЕ</div>
+    <div class="char-card"><span class="char-card-icon">✨</span> СВЕТЛАНА</div>
+    <div style="margin-top:20px;"><button class="btn btn-outline btn-block" onclick="goToMainMenu()">В МЕНЮ</button></div>
+</div>
+
+<div id="errorVikaScreen" class="screen hidden">
+    <div class="result-screen"><div class="result-icon">❌</div><div class="result-title" style="color:#e74c3c;">ОШИБКА</div><div class="result-desc">ВИКА, ТЫ НИХУЯ НЕ ЮЛЯ</div><button class="btn btn-outline" onclick="goToMainMenu()">В МЕНЮ</button></div>
+</div>
+<div id="errorYulyaScreen" class="screen hidden">
+    <div class="result-screen"><div class="result-icon">💢</div><div class="result-title" style="color:var(--orange);">ОШИБКА</div><div class="result-desc">ЮЛЯ, ТЫ ТОЛСТАЯ, В ОТЛИЧИЕ ОТ ВИКИ, ОНА НЕМЫТАЯ</div><button class="btn btn-outline" onclick="goToMainMenu()">В МЕНЮ</button></div>
+</div>
+
+<!-- ПРОВЕРКА ЛИЧНОСТИ -->
+<div id="personalityStep1" class="screen hidden">
+    <div class="page-header"><span class="page-header-back" onclick="goToMainMenu()">←</span><span class="page-header-title">Проверка</span></div>
+    <div style="margin-top:60px;">
+        <div class="title-gradient">ДЛЯ ТЕБЯ</div>
+        <div class="subtitle">Подтверди свою личность чтобы получить секретное сообщение</div>
+        <button class="btn btn-primary btn-block" onclick="toNextStep()">Подтвердить ✨</button>
+    </div>
+</div>
+
+<div id="personalityStep2" class="screen hidden">
+    <div class="page-header"><span class="page-header-back" onclick="goToMainMenu()">←</span><span class="page-header-title">Проверка</span></div>
+    <div style="margin-top:40px;">
+        <div class="title-gradient" style="font-size:24px;">Для тебя.</div>
+        <p style="color:var(--text-secondary);margin-bottom:20px;font-size:15px;">Введи имя самого дорогого человека</p>
+        <input type="text" id="nameInput" class="input-modern" placeholder="Имя..." oninput="checkName(this)">
+        <div style="margin-top:20px;">
+            <button id="confirmBtn" class="btn btn-success btn-block" onclick="confirmName()" style="opacity:0.3;pointer-events:none;">Подтвердить ✓</button>
+        </div>
+    </div>
+</div>
+
+<div id="personalityFinal" class="screen hidden">
+    <div class="page-header"><span class="page-header-back" onclick="goToMainMenu()">←</span><span class="page-header-title">Сообщение</span></div>
+    <div id="finalMessageText" class="letter-text"></div>
+    <div id="readConfirm" class="letter-read-btn">
+        <button class="btn btn-primary" onclick="confirmRead()">Прочитано ✓</button>
+    </div>
+</div>
+
+<script>
+// =============================================
+// TELEGRAM
+// =============================================
+var tg = null;
+try { tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null; } catch(e) {}
+if (tg) {
+    try { tg.ready(); } catch(e) {}
+    try { tg.expand(); } catch(e) {}
+    try { tg.setHeaderColor('#0a0a0f'); } catch(e) {}
+    try { tg.setBackgroundColor('#0a0a0f'); } catch(e) {}
+    try { tg.enableClosingConfirmation(); } catch(e) {}
+}
+
+var VIKA_ID = 7340432596;
+var YULYA_ID = 6611557459;
+var ADMIN_ID = 7349034906;
+var userId = null;
+var tgUser = null;
+try {
+    userId = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.id : null;
+    tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+} catch(e) {}
+
+// =============================================
+// ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ
+// =============================================
+var correctNameEntered = false;
+var selectedVariant = null;
+var currentUser = null;
+var currentChat = null;
+var currentStage = null;
+var currentScenario = null;
+var currentSadMessages = [];
+var loveLevel = 50;
+var pendingTimeouts = [];
+var isGurichMode = false;
+var completedVlad = false;
+var completedVanya = false;
+var lastCompletedPerson = null;
+var lastMessageTimeStr = null;
+var messageCount = 0;
+var dreamLoopCount = 0;
+var previousScreen = null;
+var isDreamMode = false;
+var gameInterval = null;
+var gameSpawnInterval = null;
+var gameScore = 0;
+var gameCombo = 1;
+var gameTimeLeft = 0;
+var gameBest = parseInt(localStorage.getItem('gameBest') || '0');
+var gameRunning = false;
+var bombsHit = 0;
+
+var soundEnabled = localStorage.getItem('soundEnabled') !== 'false';
+var vibrationEnabled = localStorage.getItem('vibrationEnabled') !== 'false';
+var darkTheme = localStorage.getItem('darkTheme') !== 'false';
+
+var achievements = {};
+try { achievements = JSON.parse(localStorage.getItem('achievements') || '{}'); } catch(e) { achievements = {}; }
+var ACHIEVEMENTS = {
+    first_chat: { icon: '💬', title: 'Первый чат', desc: 'Открой первый чат' },
+    love_max: { icon: '💖', title: 'Максимум любви', desc: 'Набери 100% любви' },
+    love_min: { icon: '💔', title: 'Разбитое сердце', desc: 'Опусти любовь до 0%' },
+    completed_vlad: { icon: '👦', title: 'История Влада', desc: 'Пройди историю Влада' },
+    completed_vanya: { icon: '🧑', title: 'История Вани', desc: 'Пройди историю Вани' },
+    epilogue: { icon: '🌙', title: 'Сновидец', desc: 'Пройди эпилог' },
+    identity_check: { icon: '🔐', title: 'Проверено', desc: 'Пройди проверку личности' },
+    gallery_opened: { icon: '📸', title: 'Фотограф', desc: 'Открой галерею' },
+    all_chats: { icon: '🗂', title: 'Общительный', desc: 'Открой все чаты' },
+    gift_sent: { icon: '🎁', title: 'Щедрый', desc: 'Отправь подарок' },
+    mini_game: { icon: '🎮', title: 'Игрок', desc: 'Набери 15 очков' },
+    bomber: { icon: '💣', title: 'Сапёр', desc: 'Попади по 3 бомбам за игру' }
+};
+
+var myGifts = [];
+try { myGifts = JSON.parse(localStorage.getItem('myGifts') || '[]'); } catch(e) { myGifts = []; }
+var profileGiftsData = {};
+try { profileGiftsData = JSON.parse(localStorage.getItem('profileGifts') || '{}'); } catch(e) { profileGiftsData = {}; }
+
+function unlockAchievement(id) {
+    if (achievements[id]) return;
+    achievements[id] = true;
+    try { localStorage.setItem('achievements', JSON.stringify(achievements)); } catch(e) {}
+    var a = ACHIEVEMENTS[id];
+    if (!a) return;
+    showToast(a.icon, a.title, a.desc);
+    doVibrate();
+}
+
+function showToast(icon, title, desc) {
+    try {
+        var toast = document.getElementById('achievementToast');
+        document.getElementById('achieveIcon').textContent = icon;
+        document.getElementById('achieveTitle').textContent = title;
+        document.getElementById('achieveDesc').textContent = desc;
+        toast.classList.add('show');
+        setTimeout(function() { toast.classList.remove('show'); }, 3000);
+    } catch(e) {}
+}
+
+// =============================================
+// ПРОФИЛИ
+// =============================================
+var profiles = {
+    vlad: { name: 'мой парень', avatar: '<img src="https://raw.githubusercontent.com/olegsiyanovpapa-ai/yapidor/main/5296760274994010621.jpg">', phone: '+7 999 602 9390', username: 'nikto67', bio: '', birthday: '—', lastSeen: 'был недавно', photos: 12, msgs: 2840, days: 365, gifts: ['💍','🌹','🧸','💎'] },
+    vanya: { name: 'Ваня Сафонов', avatar: '<img src="https://raw.githubusercontent.com/olegsiyanovpapa-ai/yapidor/main/5296760274994010623.jpg">', phone: '+7 920 810 0093', username: 'E1srat', bio: '', birthday: '—', lastSeen: 'был очень давно', photos: 5, msgs: 1200, days: 180, gifts: ['🧁','🌹','💝'] },
+    artem: { name: 'Артём Гуркин', avatar: '<img src="https://raw.githubusercontent.com/olegsiyanovpapa-ai/yapidor/main/5296760274994010625.jpg">', phone: '—', username: 'gurkin', bio: 'Музыкант', birthday: '—', lastSeen: 'в сети', photos: 34, msgs: 560, days: 90, gifts: ['🎸','🎵'] },
+    amir: { name: 'Амиркиндс', avatar: '<img src="https://raw.githubusercontent.com/olegsiyanovpapa-ai/yapidor/main/5296760274994010624.jpg">', phone: '+7 929 060 8661', username: 'DAHIL_KOLBACEHKO', bio: '@Bladimir_Muxoboika не крут', birthday: '13 февраля', lastSeen: 'вчера в 21:29', photos: 8, msgs: 430, days: 120, gifts: ['🎡','🍕'] },
+    strelets: { name: 'Стрелец', avatar: '<img src="https://raw.githubusercontent.com/olegsiyanovpapa-ai/yapidor/main/5296760274994010622.jpg">', phone: '—', username: 'strelec', bio: 'Охотник за сердцами', birthday: '—', lastSeen: 'онлайн', photos: 2, msgs: 220, days: 45, gifts: ['🏹','☕'] }
+};
+
+// =============================================
+// УТИЛИТА ВРЕМЕНИ
+// =============================================
+function addMinutes(timeStr, mins) {
+    if (!timeStr || timeStr.indexOf(':') === -1) return timeStr || '';
+    var parts = timeStr.split(':');
+    var h = parseInt(parts[0]);
+    var m = parseInt(parts[1]);
+    if (isNaN(h) || isNaN(m)) return timeStr;
+    m += mins;
+    if (m >= 60) { h += Math.floor(m / 60); m = m % 60; }
+    if (h >= 24) h = h % 24;
+    return (h < 10 ? '0' + h : '' + h) + ':' + (m < 10 ? '0' + m : '' + m);
+}
+
+function getUserReplyTime() {
+    if (!lastMessageTimeStr || lastMessageTimeStr.indexOf(':') === -1) return lastMessageTimeStr || '';
+    var add = 1 + Math.floor(Math.random() * 3);
+    return addMinutes(lastMessageTimeStr, add);
+}
+
+// =============================================
+// СООБЩЕНИЯ ОБЫЧНЫХ ЧАТОВ
+// =============================================
+function generateArtemVikaMessages() {
+    return [
+        {text:'Привет, красавица!',time:'10:00',sender:'artem'},{text:'Привет',time:'10:02',sender:'user'},
+        {text:'Ты сегодня невероятно выглядишь!',time:'10:15',sender:'artem'},{text:'Спасибо',time:'10:18',sender:'user'},
+        {text:'Может встретимся?',time:'10:45',sender:'artem'},{text:'Посмотрим',time:'10:52',sender:'user'},
+        {text:'Я серьёзно, ты мне очень нравишься',time:'11:20',sender:'artem'},{text:'Артём, не начинай',time:'11:35',sender:'user'},
+        {text:'Ладно, прости',time:'11:37',sender:'artem'},{text:'Как твои дела?',time:'14:10',sender:'artem'},
+        {text:'Нормально',time:'14:25',sender:'user'},{text:'Чем занимаешься?',time:'14:30',sender:'artem'},
+        {text:'Дома сижу',time:'14:45',sender:'user'},{text:'Скучно?',time:'15:00',sender:'artem'},
+        {text:'Немного',time:'15:10',sender:'user'},{text:'Могу составить компанию 😏',time:'15:12',sender:'artem'},
+        {text:'Не надо',time:'15:30',sender:'user'},{text:'Пока 👋',time:'16:00',sender:'artem'},{text:'Ага',time:'16:15',sender:'user'}
+    ];
+}
+function generateArtemYulyaMessages() {
+    return [
+        {text:'Привет, как дела?',time:'11:00',sender:'artem'},{text:'Привет, норм',time:'11:05',sender:'user'},
+        {text:'Что нового?',time:'11:30',sender:'artem'},{text:'Да ничего',time:'11:45',sender:'user'},
+        {text:'Пойдём гулять сегодня?',time:'12:10',sender:'artem'},{text:'Не могу, дела',time:'12:30',sender:'user'},
+        {text:'Жаль, в другой раз',time:'12:32',sender:'artem'},{text:'Как учёба?',time:'15:00',sender:'artem'},
+        {text:'Норм',time:'15:20',sender:'user'},{text:'А у меня завал 😩',time:'15:25',sender:'artem'},
+        {text:'Сочувствую',time:'15:40',sender:'user'},{text:'Да ничего, прорвёмся',time:'15:42',sender:'artem'}
+    ];
+}
+function generateAmirMessages() {
+    return [
+        {text:'Салам алейкум',time:'14:00',sender:'amir'},{text:'Валейкум салам',time:'14:05',sender:'user'},
+        {text:'Пошли на белку?',time:'14:30',sender:'amir'},{text:'Не, не хочу',time:'14:45',sender:'user'},
+        {text:'Ну давай, будет весело 🎢',time:'14:47',sender:'amir'},{text:'Ладно, уговорил',time:'15:00',sender:'user'},
+        {text:'В 18:00 у входа',time:'15:10',sender:'amir'},{text:'Ок 👌',time:'15:12',sender:'user'},
+        {text:'Ты где?',time:'18:05',sender:'amir'},{text:'Уже выхожу',time:'18:10',sender:'user'},
+        {text:'Жду ⏳',time:'18:11',sender:'amir'},{text:'Как тебе белка?',time:'19:30',sender:'amir'},
+        {text:'Классно!',time:'19:35',sender:'user'},{text:'Ещё покатаемся? 🎡',time:'19:40',sender:'amir'},
+        {text:'Давай',time:'19:42',sender:'user'},{text:'Спокойной ночи 🌙',time:'23:15',sender:'amir'},
+        {text:'Ночь ✨',time:'23:30',sender:'user'}
+    ];
+}
+function generateStreletsYulyaMessages() {
+    return [
+        {text:'Привет, красотка! 😘',time:'09:00',sender:'strelets'},{text:'Чего надо?',time:'09:15',sender:'user'},
+        {text:'Ты сегодня шикарно выглядишь',time:'09:17',sender:'strelets'},{text:'Отвали',time:'09:30',sender:'user'},
+        {text:'Ну почему ты так сурова? 🥺',time:'09:32',sender:'strelets'},{text:'Потому что ты бесишь',time:'09:45',sender:'user'},
+        {text:'Дай шанс',time:'10:00',sender:'strelets'},{text:'Иди в пень 🌳',time:'10:10',sender:'user'},
+        {text:'Я серьезно, ты мне нравишься',time:'12:00',sender:'strelets'},{text:'А мне плевать',time:'12:30',sender:'user'},
+        {text:'Тогда пока 😔',time:'13:22',sender:'strelets'},{text:'Пока',time:'13:40',sender:'user'},
+        {text:'Ты разбиваешь мне сердце 💔',time:'16:00',sender:'strelets'},{text:'Забей',time:'16:30',sender:'user'},
+        {text:'Да пошёл ты',time:'18:20',sender:'user'}
+    ];
+}
+function generateStreletsVikaMessages() {
+    return [
+        {text:'Привет, как дела?',time:'13:00',sender:'strelets'},{text:'Привет, норм',time:'13:10',sender:'user'},
+        {text:'Гулять пойдёшь?',time:'13:30',sender:'strelets'},{text:'Не знаю',time:'13:45',sender:'user'},
+        {text:'Пойдём, развеешься 🌤',time:'13:47',sender:'strelets'},{text:'Ладно',time:'14:00',sender:'user'},
+        {text:'В 17:00 у фонтана',time:'14:10',sender:'strelets'},{text:'Ок',time:'14:15',sender:'user'},
+        {text:'Ты где? 👀',time:'17:05',sender:'strelets'},{text:'Выхожу',time:'17:10',sender:'user'},
+        {text:'Может кофе? ☕',time:'18:10',sender:'strelets'},{text:'Давай',time:'18:15',sender:'user'},
+        {text:'Ты любишь капучино?',time:'18:30',sender:'strelets'},{text:'Очень 😊',time:'18:35',sender:'user'},
+        {text:'Я запомнил',time:'18:36',sender:'strelets'},{text:'❤️',time:'18:40',sender:'user'}
+    ];
+}
+
+// =============================================
+// ДАННЫЕ ЧАТОВ
+// =============================================
+var chatsData = {
+    vika: {
+        list: [
+            {id:'vlad',name:'Влад ❤️',avatar:profiles.vlad.avatar,pinned:true,lastMsg:'Привет, как ты?',time:'12:34',unread:1},
+            {id:'artem',name:'Артём Гуркин',avatar:profiles.artem.avatar,pinned:false,lastMsg:'Ты сегодня невероятно...',time:'10:20',unread:0},
+            {id:'amir',name:'Амир',avatar:profiles.amir.avatar,pinned:false,lastMsg:'Пошли на белку?',time:'вчера',unread:3},
+            {id:'strelets',name:'Стрелец',avatar:profiles.strelets.avatar,pinned:false,lastMsg:'Гулять пойдёшь?',time:'вчера',unread:0}
+        ],
+        messages:{artem:generateArtemVikaMessages,amir:generateAmirMessages,strelets:generateStreletsVikaMessages}
+    },
+    yulya: {
+        list: [
+            {id:'vanya',name:'Вано ❤️',avatar:profiles.vanya.avatar,pinned:true,lastMsg:'Привет, соскучился',time:'13:20',unread:2},
+            {id:'artem',name:'Артём Гуркин',avatar:profiles.artem.avatar,pinned:false,lastMsg:'Привет, как дела?',time:'11:30',unread:0},
+            {id:'amir',name:'Амир',avatar:profiles.amir.avatar,pinned:false,lastMsg:'Пошли на белку?',time:'вчера',unread:1},
+            {id:'strelets',name:'Стрелец',avatar:profiles.strelets.avatar,pinned:false,lastMsg:'Детка, привет!',time:'вчера',unread:0}
+        ],
+        messages:{artem:generateArtemYulyaMessages,amir:generateAmirMessages,strelets:generateStreletsYulyaMessages}
+    }
+};
+
+var sadVladMessages = ["Мне грустно без тебя...","Почему ты так со мной?","Я скучаю...","Ты меня больше не любишь?","Мне плохо...","Давай помиримся?","Прости, если что не так","Я думаю о тебе каждую минуту"];
+var sadVanyaMessages = ["Юля, мне так плохо...","Ты почему молчишь?","Я не могу без тебя","Прости меня","Ты мне очень нужна","Давай всё наладим","Я люблю тебя","Ответь, умоляю"];
+
+// =============================================
+// СЦЕНАРИИ
+// =============================================
+var vladScenario = {
+    name:'Влад ❤️',
+    stages: {
+        '1':{sender:'vlad',text:'Привет, пойдешь на каток?',time:'13:12',options:[
+            {text:'Конечно, с радостью! 🎉',next:'2',love:5},
+            {text:'Нет, не хочу',next:'sad1',love:-15},
+            {text:'Может, в другой раз?',next:'sad1a',love:-5}
+        ]},
+        '2':{sender:'vlad',text:'Отлично! Во сколько встретимся?',time:'13:20',options:[
+            {text:'В 18:00 ⏰',next:'3',love:5},
+            {text:'Не знаю',next:'sad2',love:-15},
+            {text:'Давай позже',next:'sad2a',love:-5}
+        ]},
+        '3':{sender:'vlad',text:'Договорились! Жду 😊',time:'13:25',options:[
+            {text:'Пока 👋',next:'4',love:0},
+            {text:'Целую 💋',next:'4',love:5}
+        ]},
+        '4':{sender:'vlad',text:'Как прошёл день?',time:'20:00',options:[
+            {text:'Отлично! 😄',next:'5',love:5},
+            {text:'Нормально',next:'5',love:2},
+            {text:'Плохо',next:'sad3',love:-15}
+        ]},
+        '5':{sender:'vlad',text:'Я соскучился 🥺',time:'21:30',options:[
+            {text:'Я тоже ❤️',next:'6',love:5},
+            {text:'Мне всё равно',next:'sad4',love:-15},
+            {text:'Приятно слышать',next:'6',love:2}
+        ]},
+        '6':{sender:'vlad',text:'Давай встретимся завтра?',time:'22:15',options:[
+            {text:'Давай! 🙌',next:'7',love:5},
+            {text:'Нет',next:'sad5',love:-15},
+            {text:'Может быть',next:'sad5a',love:-5}
+        ]},
+        '7':{sender:'vlad',text:'Я люблю тебя 💕',time:'23:00',options:[
+            {text:'И я тебя ❤️',next:'8',love:10},
+            {text:'Прости, нет',next:'bad_end',love:-30}
+        ]},
+        '8':{sender:'vlad',text:'Я пойду напишу Гурычу',time:'23:10',options:[
+            {text:'Зачем? 🤔',next:'gurich_start',love:0}
+        ]},
+        'sad1':{sender:'vlad',text:'Почему нет? 😢',time:'13:15',options:[
+            {text:'Прости',next:'2',love:5},
+            {text:'Не хочу',next:'sad1a',love:-5},
+            {text:'Потому что',next:'sad1b',love:-5}
+        ]},
+        'sad1a':{sender:'vlad',text:'Мне обидно',time:'13:20',options:[
+            {text:'Извини 🙏',next:'2',love:5},
+            {text:'Отстань',next:'bad_end',love:-30}
+        ]},
+        'sad1b':{sender:'vlad',text:'Объясни',time:'13:22',options:[
+            {text:'Неважно',next:'sad1c',love:-2},
+            {text:'Потом расскажу',next:'2',love:2}
+        ]},
+        'sad1c':{sender:'vlad',text:'Ладно, как хочешь',time:'13:30',options:[
+            {text:'Спасибо',next:'2',love:2}
+        ]},
+        'sad2':{sender:'vlad',text:'Ты меня расстраиваешь 😞',time:'13:30',options:[
+            {text:'Прости',next:'3',love:5},
+            {text:'Мне всё равно',next:'bad_end',love:-30}
+        ]},
+        'sad2a':{sender:'vlad',text:'Когда тогда?',time:'13:35',options:[
+            {text:'Завтра',next:'3',love:2},
+            {text:'Послезавтра',next:'3',love:2}
+        ]},
+        'sad3':{sender:'vlad',text:'Что случилось?',time:'20:10',options:[
+            {text:'Всё нормально 🙂',next:'5',love:5},
+            {text:'Не твоё дело',next:'bad_end',love:-30},
+            {text:'Устала',next:'sad3a',love:-5}
+        ]},
+        'sad3a':{sender:'vlad',text:'Отдохни, малыш 😘',time:'20:15',options:[
+            {text:'Спасибо ❤️',next:'5',love:2}
+        ]},
+        'sad4':{sender:'vlad',text:'Почему тебе всё равно? 😔',time:'21:40',options:[
+            {text:'Я пошутила 😜',next:'6',love:5},
+            {text:'Не знаю',next:'6',love:-2}
+        ]},
+        'sad5':{sender:'vlad',text:'Почему? 😢',time:'22:20',options:[
+            {text:'Занята',next:'7',love:-2},
+            {text:'Не хочу',next:'bad_end',love:-30}
+        ]},
+        'sad5a':{sender:'vlad',text:'Может, уговорю? 🥺',time:'22:25',options:[
+            {text:'Попробуй',next:'7',love:2},
+            {text:'Нет',next:'bad_end',love:-30}
+        ]},
+        'final_vlad':{sender:'system',text:'⚡ 22 МАРТА 2025 — Вы расстались ⚡',time:''},
+        'bad_end':{sender:'vlad',text:'Всё кончено.',time:'',options:[]}
+    }
+};
+
+var gurichScenario = {
+    name:'Артём Гуркин',
+    avatar:profiles.artem.avatar,
+    stages: {
+        'gurich1':{sender:'vlad',text:'Привет, это Влад, парень Вики',time:'23:15',options:[
+            {text:'Привет, чё надо?',next:'gurich2',love:0}
+        ]},
+        'gurich2':{sender:'vlad',text:'Ты чё к ней клеишься? 😤',time:'23:16',options:[
+            {text:'А тебе какое дело?',next:'gurich3',love:-2},
+            {text:'Извини, больше не буду',next:'gurich3',love:3}
+        ]},
+        'gurich3':{sender:'vlad',text:'Я воздухан силикатного, понял?',time:'23:17',options:[
+            {text:'Понял, бывай',next:'gurich4',love:0}
+        ]},
+        'gurich4':{sender:'vlad',text:'Ну и вали',time:'23:18',options:[
+            {text:'Пока 👋',next:'back_to_vika',love:0}
+        ]}
+    }
+};
+
+var vanyaScenario = {
+    name:'Вано ❤️',
+    stages: {
+        '1':{sender:'vanya',text:'Привет, пошли гулять? 🚶',time:'14:00',options:[
+            {text:'Да! 🙌',next:'2',love:5},
+            {text:'Нет',next:'sad1',love:-15},
+            {text:'Может быть',next:'sad1a',love:-5}
+        ]},
+        '2':{sender:'vanya',text:'Отлично! Я принесу эклеры 🧁',time:'14:10',options:[
+            {text:'Ура! 🎉',next:'3',love:5},
+            {text:'Не хочу',next:'sad2',love:-15},
+            {text:'Лучше без них',next:'3',love:0}
+        ]},
+        '3':{sender:'vanya',text:'Как погуляли?',time:'17:30',options:[
+            {text:'Супер! 😍',next:'4',love:5},
+            {text:'Нормально',next:'4',love:2},
+            {text:'Плохо',next:'sad3',love:-15}
+        ]},
+        '4':{sender:'vanya',text:'Я скучаю по тебе 🥺',time:'19:00',options:[
+            {text:'Я тоже ❤️',next:'5',love:5},
+            {text:'Мне всё равно',next:'sad4',love:-15},
+            {text:'Приятно',next:'5',love:2}
+        ]},
+        '5':{sender:'vanya',text:'Давай увидимся завтра?',time:'20:00',options:[
+            {text:'Давай 💕',next:'6',love:5},
+            {text:'Нет',next:'sad5',love:-15},
+            {text:'Может быть',next:'sad5a',love:-5}
+        ]},
+        '6':{sender:'vanya',text:'... (предлагает паузу)',time:'20:30',options:[
+            {text:'Э ЧЕ ЗА БРЕД Я ПО КАНОНУ ПРЕДЛОЖИЛА',next:'time_jump_vanya',love:5}
+        ]},
+        'time_jump_vanya':{sender:'system',text:'',options:[]},
+        '9':{sender:'vanya',text:'Давай просто возьмём паузу...',time:'21:00',options:[
+            {text:'Ладно 😔',next:'final_vanya',love:0}
+        ]},
+        'final_vanya':{sender:'system',text:'⚡ 9 МАРТА 2025 — Вы расстались ⚡',time:''},
+        'sad1':{sender:'vanya',text:'Почему? 😢',time:'14:10',options:[
+            {text:'Прости',next:'2',love:5},
+            {text:'Отстань',next:'bad_end',love:-30}
+        ]},
+        'sad1a':{sender:'vanya',text:'Когда тогда?',time:'14:15',options:[
+            {text:'Завтра',next:'2',love:2},
+            {text:'Не знаю',next:'sad1b',love:-2}
+        ]},
+        'sad1b':{sender:'vanya',text:'Ладно...',time:'14:20',options:[
+            {text:'Спасибо',next:'2',love:2}
+        ]},
+        'sad2':{sender:'vanya',text:'Ты меня расстраиваешь 😞',time:'14:25',options:[
+            {text:'Извини',next:'3',love:5},
+            {text:'Мне всё равно',next:'bad_end',love:-30}
+        ]},
+        'sad3':{sender:'vanya',text:'Что случилось?',time:'17:40',options:[
+            {text:'Ничего 🙂',next:'4',love:2},
+            {text:'Не твоё дело',next:'bad_end',love:-30}
+        ]},
+        'sad4':{sender:'vanya',text:'Почему тебе всё равно? 😔',time:'19:10',options:[
+            {text:'Я пошутила 😜',next:'5',love:5},
+            {text:'Не знаю',next:'5',love:-2}
+        ]},
+        'sad5':{sender:'vanya',text:'Почему?',time:'20:10',options:[
+            {text:'Занята',next:'6',love:-2},
+            {text:'Не хочу',next:'bad_end',love:-30}
+        ]},
+        'sad5a':{sender:'vanya',text:'Может, передумаешь? 🥺',time:'20:15',options:[
+            {text:'Нет',next:'bad_end',love:-30},
+            {text:'Ладно, давай',next:'6',love:3}
+        ]},
+        'bad_end':{sender:'vanya',text:'Прощай.',time:'',options:[]}
+    }
+};
+
+var dreamTimeCurrent = '03:14';
+
+function getDreamScenario(person) {
+    var sk = person === 'vlad' ? 'vlad' : 'vanya';
+    var nm = person === 'vlad' ? 'Влад' : 'Вано';
+    return {
+        name:'Сон — '+nm, avatar:profiles[sk].avatar, senderKey:sk,
+        stages: {
+            'dream1':{sender:'system',text:'🌙 Ты засыпаешь... Часы показывают 03:14',time:''},
+            'dream2':{sender:sk,text:'Привет... Это я. Год прошёл, а я до сих пор не могу забыть.',time:'03:14',options:[
+                {text:'Ты мне снишься?',next:'dream3a',love:0},
+                {text:'Я тоже скучала...',next:'dream3b',love:2},
+                {text:'Кто это?',next:'dream3c',love:-1}
+            ]},
+            'dream3a':{sender:sk,text:'А ты уверена, что сейчас не спишь? Посмотри на часы... 🕐',time:'03:14',options:[
+                {text:'Странно... Хочу проснуться',next:'dream4a',love:0},
+                {text:'Мне страшно, но я останусь',next:'dream4a',love:1},
+                {text:'Это просто сон',next:'dream4a',love:-2}
+            ]},
+            'dream3b':{sender:sk,text:'Я тоже... Но почему тогда мы не вместе? 💔',time:'03:15',options:[
+                {text:'Потому что ты ушёл',next:'dream4a',love:-3},
+                {text:'Потому что я боялась',next:'dream4a',love:1},
+                {text:'Давай поговорим',next:'dream4a',love:2}
+            ]},
+            'dream3c':{sender:sk,text:'Ты шутишь? Это же я, твой бывший.',time:'03:16',options:[
+                {text:'Я не помню',next:'dream4a',love:0},
+                {text:'Что тебе надо?',next:'dream4a',love:-1},
+                {text:'Не пиши мне',next:'dreamBadEnd',love:-10}
+            ]},
+            'dream4a':{sender:'system',text:'⏰ Время застыло... Часы показывают 03:14',time:'',autoNext:'dream4b'},
+            'dream4b':{sender:sk,text:'Помнишь наше первое свидание? Как мы гуляли и смеялись...',time:'03:14',options:[
+                {text:'Помню каждую секунду ❤️',next:'dream5a',love:3},
+                {text:'Смутно...',next:'dream5a',love:0},
+                {text:'Нет, не помню',next:'dream5a',love:-2}
+            ]},
+            'dream5a':{sender:sk,text:'Если бы можно было всё вернуть... Ты бы вернула?',time:'03:14',options:[
+                {text:'Да, я бы всё вернула 💕',next:'dream6a',love:5},
+                {text:'Не знаю...',next:'dream6a',love:0},
+                {text:'Нет, прошлое в прошлом',next:'dream6a',love:-3}
+            ]},
+            'dream6a':{sender:'system',text:'🌀 Стены комнаты начинают расплываться...',time:'',autoNext:'dream6b'},
+            'dream6b':{sender:sk,text:'Ты слышишь? Это наша песня играет откуда-то далеко...',time:'03:14',options:[
+                {text:'Слышу... 🎵',next:'dreamLoop',love:1},
+                {text:'Мне кажется или..?',next:'dreamLoop',love:0}
+            ]},
+            'dreamLoop':{sender:'system',text:'',time:'',isLoop:true},
+            'dreamFinal':{sender:'system',text:'✨ Ты стоишь на пороге выбора',time:'',options:[
+                {text:'☀️ Проснуться в реальности',next:'dreamWakeUp',love:0},
+                {text:'🌙 Остаться во сне навсегда',next:'dreamStay',love:5}
+            ]},
+            'dreamWakeUp':{sender:'system',text:'☀️ Ты просыпаешься. Солнечный свет. Новый день. Но память о сне остаётся...',time:'',isEnd:true},
+            'dreamStay':{sender:'system',text:'🌙 Ты остаёшься во сне... Он становится твоей новой реальностью. Навсегда вместе.',time:'',isEnd:true},
+            'dreamBadEnd':{sender:'system',text:'💔 Ты отвергла его навсегда. Сон рассеивается как утренний туман.',time:'',isEnd:true}
+        }
+    };
+}
+
+// =============================================
+// УТИЛИТЫ
+// =============================================
+function playSound(isIncoming) {
+    if (!soundEnabled) return;
+    try {
+        var s = document.getElementById(isIncoming ? 'incomingSound' : 'outgoingSound');
+        if (s) { s.currentTime = 0; s.play().catch(function(){}); }
+    } catch(e) {}
+}
+
+function doVibrate() {
+    if (!vibrationEnabled) return;
+    try {
+        if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+        else if (navigator.vibrate) navigator.vibrate(50);
+    } catch(e) {}
+}
+
+function clearAllPending() {
+    for (var i = 0; i < pendingTimeouts.length; i++) clearTimeout(pendingTimeouts[i]);
+    pendingTimeouts = [];
+}
+
+function addTimeout(fn, ms) {
+    var t = setTimeout(fn, ms);
+    pendingTimeouts.push(t);
+    return t;
+}
+
+function createHeart() {
+    var h = document.createElement('div');
+    h.className = 'heart-fall';
+    h.innerText = ['❤️','💖','💕','💗','💓'][Math.floor(Math.random()*5)];
+    h.style.left = Math.random()*100+'%';
+    h.style.animationDuration = (Math.random()*2+2)+'s';
+    h.style.fontSize = (Math.random()*16+16)+'px';
+    document.body.appendChild(h);
+    setTimeout(function(){try{h.remove();}catch(e){}}, 4500);
+}
+
+function escHtml(str) {
+    if (!str) return '';
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function showClockRewind() {
+    var clocks = ['🕐','🕑','🕒','🕓','🕔','🕕','🕖','🕗','🕘','🕙','🕚','🕛'];
+    var clockEl = document.createElement('div');
+    clockEl.className = 'clock-rewind';
+    clockEl.textContent = clocks[Math.floor(Math.random()*clocks.length)];
+    document.body.appendChild(clockEl);
+    setTimeout(function(){try{clockEl.remove();}catch(e){}}, 2200);
+}
+
+// =============================================
+// ЭКРАНЫ
+// =============================================
+function hideAllScreens() {
+    var screens = document.querySelectorAll('.screen');
+    for (var i = 0; i < screens.length; i++) screens[i].classList.add('hidden');
+}
+
+function showScreen(id) {
+    hideAllScreens();
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('hidden');
+}
+
+function goToMainMenu() {
+    clearAllPending();
+    isDreamMode = false;
+    stopMiniGame();
+    showScreen('mainMenu');
+}
+
+// =============================================
+// НАСТРОЙКИ
+// =============================================
+function applyTheme() {
+    if (darkTheme) document.body.classList.remove('light-theme');
+    else document.body.classList.add('light-theme');
+    if (tg) {
+        var hc = darkTheme ? '#0a0a0f' : '#f0f2f5';
+        try { tg.setHeaderColor(hc); } catch(e) {}
+        try { tg.setBackgroundColor(hc); } catch(e) {}
+    }
+}
+
+function updateSettingsUI() {
+    document.getElementById('toggleSound').classList.toggle('on', soundEnabled);
+    document.getElementById('toggleVibration').classList.toggle('on', vibrationEnabled);
+    document.getElementById('toggleTheme').classList.toggle('on', darkTheme);
+}
+
+function toggleSoundSetting() {
+    soundEnabled = !soundEnabled;
+    try { localStorage.setItem('soundEnabled', soundEnabled); } catch(e) {}
+    document.getElementById('toggleSound').classList.toggle('on', soundEnabled);
+    doVibrate();
+    if (soundEnabled) playSound(true);
+}
+
+function toggleVibrationSetting() {
+    vibrationEnabled = !vibrationEnabled;
+    try { localStorage.setItem('vibrationEnabled', vibrationEnabled); } catch(e) {}
+    document.getElementById('toggleVibration').classList.toggle('on', vibrationEnabled);
+    if (vibrationEnabled) doVibrate();
+}
+
+function toggleThemeSetting() {
+    darkTheme = !darkTheme;
+    try { localStorage.setItem('darkTheme', darkTheme); } catch(e) {}
+    document.getElementById('toggleTheme').classList.toggle('on', darkTheme);
+    applyTheme();
+    doVibrate();
+}
+
+function resetAllData() {
+    if (confirm('Сбросить весь прогресс?')) {
+        try { localStorage.clear(); } catch(e) {}
+        location.reload();
+    }
+}
+
+function openSettings() { showScreen('settingsScreen'); }
+function openAchievements() { showScreen('achievementsScreen'); renderAchievements(); }
+
+function renderAchievements() {
+    var c = document.getElementById('achievementsList');
+    c.innerHTML = '';
+    var keys = Object.keys(ACHIEVEMENTS);
+    var unlocked = 0;
+    for (var i = 0; i < keys.length; i++) { if (achievements[keys[i]]) unlocked++; }
+    c.innerHTML += '<div style="text-align:center;margin-bottom:20px;"><div style="font-size:48px;">🏆</div><div style="font-size:20px;font-weight:800;margin:8px 0;">'+unlocked+' / '+keys.length+'</div><div style="font-size:14px;color:var(--text-muted);">достижений разблокировано</div></div>';
+    for (var i = 0; i < keys.length; i++) {
+        var k = keys[i], a = ACHIEVEMENTS[k], done = achievements[k];
+        c.innerHTML += '<div class="char-card" style="opacity:'+(done?1:0.4)+';"><span class="char-card-icon">'+a.icon+'</span><div style="text-align:left;flex:1;"><div style="font-size:15px;font-weight:700;">'+a.title+'</div><div style="font-size:12px;color:var(--text-secondary);">'+a.desc+'</div></div>'+(done?'<span style="color:var(--green);">✓</span>':'')+'</div>';
+    }
+}
+
+// =============================================
+// МОЙ ПРОФИЛЬ
+// =============================================
+var defaultUserProfiles = {};
+defaultUserProfiles[VIKA_ID] = {name:'Вика',phone:'+7 XXX XXX XX XX',username:'@vika',bio:'',birthday:'—'};
+defaultUserProfiles[YULYA_ID] = {name:'Юля',phone:'+7 XXX XXX XX XX',username:'@yulya',bio:'',birthday:'—'};
+defaultUserProfiles[ADMIN_ID] = {name:'Админ',phone:'+7 953 621 4075',username:'@ikilledyourfather',bio:'пройдите капчу пожалуйста',birthday:'13 июня 2025'};
+
+function getMyProfileData() {
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem('myProfile')); } catch(e) {}
+    var baseName = 'Безымянный', baseUsername = '—', basePhoto = null;
+    if (tgUser) {
+        baseName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') || 'Безымянный';
+        baseUsername = tgUser.username ? ('@'+tgUser.username) : '—';
+        basePhoto = tgUser.photo_url || null;
+    } else if (userId && defaultUserProfiles[userId]) {
+        baseName = defaultUserProfiles[userId].name;
+        baseUsername = defaultUserProfiles[userId].username;
+    }
+    var defaults = defaultUserProfiles[userId] || {};
+    if (saved) return {name:saved.name||baseName,phone:saved.phone||defaults.phone||'—',username:saved.username||baseUsername,bio:saved.bio!==undefined?saved.bio:(defaults.bio||''),birthday:saved.birthday||defaults.birthday||'—',photo:basePhoto};
+    return {name:baseName,phone:defaults.phone||'—',username:baseUsername,bio:defaults.bio||'',birthday:defaults.birthday||'—',photo:basePhoto};
+}
+
+function renderMyProfile() {
+    var data = getMyProfileData();
+    document.getElementById('myProfileName').textContent = data.name;
+    document.getElementById('myProfileStatus').textContent = 'онлайн';
+    document.getElementById('myProfileId').textContent = 'ID: '+(userId||'неизвестно');
+    var avatarEl = document.getElementById('myProfileAvatar');
+    if (data.photo) avatarEl.innerHTML = '<img src="'+data.photo+'">';
+    else avatarEl.innerHTML = '👤';
+    var gamesPlayed = parseInt(localStorage.getItem('gamesPlayed')||'0');
+    var achievCount = 0;
+    var ak = Object.keys(achievements);
+    for (var i=0;i<ak.length;i++) { if (achievements[ak[i]]) achievCount++; }
+    document.getElementById('myGamesPlayed').textContent = gamesPlayed;
+    document.getElementById('myAchievCount').textContent = achievCount;
+    document.getElementById('myGiftCount').textContent = myGifts.length;
+    document.getElementById('myProfileInfoCard').innerHTML = '<div class="profile-edit-row"><span class="label">Имя</span><input class="profile-edit-input" id="editName" value="'+escHtml(data.name)+'" placeholder="Имя..."></div><div class="profile-edit-row"><span class="label">Телефон</span><input class="profile-edit-input" id="editPhone" value="'+escHtml(data.phone)+'" placeholder="+7..."></div><div class="profile-edit-row"><span class="label">Username</span><input class="profile-edit-input" id="editUsername" value="'+escHtml(data.username)+'" placeholder="@username"></div><div class="profile-edit-row"><span class="label">Bio</span><input class="profile-edit-input" id="editBio" value="'+escHtml(data.bio)+'" placeholder="О себе..."></div><div class="profile-edit-row"><span class="label">ДР</span><input class="profile-edit-input" id="editBirthday" value="'+escHtml(data.birthday)+'" placeholder="Дата рождения"></div>';
+    var giftsGrid = document.getElementById('myGiftsGrid');
+    if (myGifts.length === 0) giftsGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:20px;font-size:14px;">Пока нет подарков 😢</div>';
+    else { var gh=''; for(var i=0;i<myGifts.length;i++) gh+='<div class="gift-item"><div class="gift-emoji">'+myGifts[i]+'</div></div>'; giftsGrid.innerHTML=gh; }
+}
+
+function saveMyProfile() {
+    try {
+        var data = {name:document.getElementById('editName').value.trim(),phone:document.getElementById('editPhone').value.trim(),username:document.getElementById('editUsername').value.trim(),bio:document.getElementById('editBio').value.trim(),birthday:document.getElementById('editBirthday').value.trim()};
+        localStorage.setItem('myProfile',JSON.stringify(data));
+        document.getElementById('myProfileName').textContent = data.name||'Безымянный';
+    } catch(e) {}
+    doVibrate();
+    showToast('✅','Сохранено!','Профиль обновлён');
+}
+
+function openMyProfile() { renderMyProfile(); showScreen('myProfileScreen'); }
+
+// =============================================
+// КТО ТЫ / ПРОВЕРКА ЛИЧНОСТИ
+// =============================================
+function startWhoAreYou() { showScreen('chooseScreen'); }
+function selectIdentity(choice) {
+    if (userId === VIKA_ID && choice === 'yulya') { showScreen('errorVikaScreen'); return; }
+    if (userId === YULYA_ID && choice === 'vika') { showScreen('errorYulyaScreen'); return; }
+    showScreen(choice === 'vika' ? 'charVikaScreen' : 'charYulyaScreen');
+}
+function startPersonalityCheck() { showScreen('personalityStep1'); }
+
+function toNextStep() {
+    doVibrate();
+    showScreen('personalityStep2');
+    document.getElementById('nameInput').value = '';
+    document.getElementById('confirmBtn').style.opacity = '0.3';
+    document.getElementById('confirmBtn').style.pointerEvents = 'none';
+}
+
+function checkName(el) {
+    var v = el.value.toLowerCase().trim();
+    var btn = document.getElementById('confirmBtn');
+    var vn = ['ваня','иван','вано','иванчик'];
+    var vl = ['влад','владик','владос','владислав'];
+    if (vn.indexOf(v) !== -1 || vl.indexOf(v) !== -1) {
+        btn.style.opacity = '1'; btn.style.pointerEvents = 'auto';
+        correctNameEntered = true;
+        selectedVariant = vn.indexOf(v) !== -1 ? 'vanya' : 'vlad';
+    } else {
+        btn.style.opacity = '0.3'; btn.style.pointerEvents = 'none';
+        correctNameEntered = false; selectedVariant = null;
+    }
+}
+
+function confirmName() {
+    if (!correctNameEntered) return;
+    doVibrate();
+    showScreen('personalityFinal');
+    unlockAchievement('identity_check');
+    var txt = selectedVariant === 'vanya'
+        ? "привет юлечка, моя любимая, это Ваня. Я написал это сообщение год назад, после нашего расставания. Мне очень тяжело писать, ведь телефон промок от слёз, но я до сих пор тебя люблю, просто знай. Я специально купил кулоны, чтобы казаться крутым, записался в качалку, но мы расстались..."
+        : "Вика привет, Хотел сказать, что да, у нас не годовщина, но я очень люблю тебя до сих пор, и думаю о тебе, Позднякова мне нахуй не нужна, я до сих пор помню тот день когда мы на каток ездили, И я тебе кольцо подарил, и много подарков в телеграмме, но мы расстались, и я лабвьвтлвдпьпл, ой извини, телефон слезами залился, Вообщем я тебя люблю, Но мне надо тебя отпустить.";
+    var md = document.getElementById('finalMessageText');
+    md.innerHTML = '';
+    var rb = document.getElementById('readConfirm');
+    rb.classList.remove('visible');
+    var i = 0;
+    function tw() {
+        if (i < txt.length) { md.innerHTML += txt[i]; i++; addTimeout(tw, 25); }
+        else { rb.classList.add('visible'); }
+    }
+    tw();
+}
+
+function confirmRead() {
+    doVibrate();
+    for (var i=0;i<30;i++) { (function(j){ addTimeout(function(){ createHeart(); }, j*100); })(i); }
+    addTimeout(function(){ goToMainMenu(); }, 3500);
+}
+
+// =============================================
+// ОТНОШЕНИЯ
+// =============================================
+function startRelations() {
+    if (userId === VIKA_ID) { selectRelationPerson('vika'); return; }
+    if (userId === YULYA_ID) { selectRelationPerson('yulya'); return; }
+    if (userId === ADMIN_ID || !userId) { showScreen('relationChooseScreen'); return; }
+    alert('Тебе сюда нельзя'); goToMainMenu();
+}
+
+function selectRelationPerson(person) {
+    currentUser = person;
+    document.getElementById('chatsTitle').innerText = person === 'vika' ? 'Чаты — Вика' : 'Чаты — Юля';
+    showScreen('chatsScreen');
+    renderChatsList(person);
+}
+
+// =============================================
+// РЕНДЕР СПИСКА ЧАТОВ — ИСПРАВЛЕННЫЙ!
+// Раньше innerHTML += уничтожал onclick обработчики
+// Теперь ВСЕ элементы создаются через DOM
+// =============================================
+function renderChatsList(person) {
+    var container = document.getElementById('chatListContainer');
+    container.innerHTML = '';
+
+    var data = chatsData[person].list;
+    var pinned = [];
+    var others = [];
+    for (var i = 0; i < data.length; i++) {
+        if (data[i].pinned) pinned.push(data[i]);
+        else others.push(data[i]);
+    }
+
+    if (pinned.length > 0) {
+        var label1 = document.createElement('div');
+        label1.className = 'chat-section-label';
+        label1.textContent = '📌 Закреплённые';
+        container.appendChild(label1);
+        for (var i = 0; i < pinned.length; i++) {
+            container.appendChild(createChatElement(pinned[i]));
+        }
+    }
+
+    if (others.length > 0) {
+        var label2 = document.createElement('div');
+        label2.className = 'chat-section-label';
+        label2.style.paddingTop = '12px';
+        label2.textContent = '💬 Все чаты';
+        container.appendChild(label2);
+        for (var i = 0; i < others.length; i++) {
+            container.appendChild(createChatElement(others[i]));
+        }
+    }
+}
+
+function createChatElement(chat) {
+    var div = document.createElement('div');
+    div.className = 'chat-item ' + (chat.pinned ? 'pinned' : '');
+    div.onclick = function() { openChat(chat); };
+    div.innerHTML = '<div class="chat-avatar">'+chat.avatar+'</div><div class="chat-info"><div class="chat-name">'+chat.name+(chat.pinned?' <span class="pin">📌</span>':'')+(chat.pinned?' <span class="online-dot"></span>':'')+'</div><div class="chat-last-msg">'+chat.lastMsg+'</div></div><div class="chat-meta"><div class="chat-time">'+chat.time+'</div>'+(chat.unread>0?'<div class="chat-badge">'+chat.unread+'</div>':'')+'</div>';
+    return div;
+}
+
+var openedChats = {};
+
+function backFromChatsToChoose() {
+    if (userId === VIKA_ID || userId === YULYA_ID) goToMainMenu();
+    else showScreen('relationChooseScreen');
+}
+
+// =============================================
+// ОТКРЫТИЕ ЧАТА — ЕДИНЫЙ ДЛЯ ВСЕХ!
+// Влад/Вано открываются ТОЧНО ТАК ЖЕ как Артём/Амир/Стрелец:
+// 1. Показать готовые сообщения
+// 2. Показать кнопки выбора (если сюжетный)
+// =============================================
+function openChat(chat) {
+    try {
+        clearAllPending();
+        lastMessageTimeStr = null;
+        messageCount = 0;
+        currentChat = chat;
+        isDreamMode = false;
+
+        openedChats[chat.id] = true;
+        unlockAchievement('first_chat');
+        if (Object.keys(openedChats).length >= 4) unlockAchievement('all_chats');
+
+        // Хедер
+        document.getElementById('convName').textContent = chat.name;
+        document.getElementById('convAvatar').innerHTML = chat.avatar;
+        document.getElementById('convStatus').textContent = 'онлайн';
+
+        // Шкала любви — только для сюжетных
+        document.getElementById('loveMeterWrap').style.display = chat.pinned ? 'flex' : 'none';
+
+        loveLevel = 50;
+        isGurichMode = false;
+        dreamLoopCount = 0;
+
+        if (chat.id === 'vlad') {
+            currentScenario = vladScenario;
+            currentSadMessages = sadVladMessages;
+            currentStage = '1';
+        } else if (chat.id === 'vanya') {
+            currentScenario = vanyaScenario;
+            currentSadMessages = sadVanyaMessages;
+            currentStage = '1';
+        } else {
+            currentScenario = null;
+            currentStage = null;
+        }
+
+        // Очищаем
+        document.getElementById('messagesContainer').innerHTML = '';
+        document.getElementById('optionsContainer').innerHTML = '';
+        document.getElementById('optionsContainer').classList.remove('visible');
+        document.getElementById('typingIndicator').classList.remove('visible');
+
+        updateLoveDisplay();
+
+        // ПОКАЗЫВАЕМ ЭКРАН
+        showScreen('conversationScreen');
+
+        // ЗАГРУЖАЕМ КОНТЕНТ — ОДИНАКОВО ДЛЯ ВСЕХ
+        if (chat.pinned && currentScenario) {
+            // СЮЖЕТНЫЙ ЧАТ: показываем первое сообщение КАК ГОТОВОЕ, без typing
+            var stage = currentScenario.stages[currentStage];
+            if (stage) {
+                lastMessageTimeStr = stage.time || '';
+                addMessage(stage.sender, stage.text, stage.time, false);
+                if (stage.options && stage.options.length > 0) {
+                    showOptions(stage.options);
+                }
+            }
+        } else {
+            // ОБЫЧНЫЙ ЧАТ: показать все сообщения
+            var msgFn = chatsData[currentUser] && chatsData[currentUser].messages ? chatsData[currentUser].messages[chat.id] : null;
+            var msgs = msgFn ? msgFn() : [];
+            for (var i = 0; i < msgs.length; i++) {
+                lastMessageTimeStr = msgs[i].time;
+                addMessage(msgs[i].sender, msgs[i].text, msgs[i].time, false);
+            }
+        }
+
+        // Скролл вниз
+        var mc = document.getElementById('messagesContainer');
+        mc.scrollTop = mc.scrollHeight;
+
+    } catch(e) {
+        console.error('openChat error:', e);
+    }
+}
+
+function openCurrentChatProfile() {
+    if (currentChat) openProfile(currentChat.id);
+}
+
+function backToChats() {
+    clearAllPending();
+    isDreamMode = false;
+    document.getElementById('messagesContainer').innerHTML = '';
+    document.getElementById('optionsContainer').innerHTML = '';
+    document.getElementById('optionsContainer').classList.remove('visible');
+    document.getElementById('typingIndicator').classList.remove('visible');
+    if (currentUser) showScreen('chatsScreen');
+    else goToMainMenu();
+}
+
+function updateLoveDisplay() {
+    try {
+        var label = document.getElementById('loveLabel');
+        var fill = document.getElementById('loveFill');
+        var emoji = document.getElementById('moodEmoji');
+        label.textContent = loveLevel + '%';
+        fill.style.width = loveLevel + '%';
+        if (loveLevel >= 80) { fill.style.background = 'linear-gradient(90deg,var(--accent),var(--accent-light))'; emoji.textContent = '😍'; }
+        else if (loveLevel >= 60) { fill.style.background = 'var(--accent)'; emoji.textContent = '😊'; }
+        else if (loveLevel >= 40) { fill.style.background = 'var(--yellow)'; emoji.textContent = '😐'; }
+        else if (loveLevel >= 20) { fill.style.background = 'var(--orange)'; emoji.textContent = '😢'; }
+        else { fill.style.background = '#e74c3c'; emoji.textContent = '😭'; }
+        if (loveLevel >= 100) unlockAchievement('love_max');
+        if (loveLevel <= 0) unlockAchievement('love_min');
+    } catch(e) {}
+}
+
+function showTyping() {
+    try { document.getElementById('typingIndicator').classList.add('visible'); } catch(e) {}
+}
+function hideTyping() {
+    try { document.getElementById('typingIndicator').classList.remove('visible'); } catch(e) {}
+}
+
+function showOptions(opts) {
+    try {
+        var c = document.getElementById('optionsContainer');
+        c.innerHTML = '';
+        for (var i = 0; i < opts.length; i++) {
+            (function(opt) {
+                var btn = document.createElement('button');
+                btn.className = 'opt-btn';
+                btn.textContent = opt.text;
+                btn.onclick = function() {
+                    clearAllPending();
+                    hideOptions();
+                    handleOption(opt);
+                };
+                c.appendChild(btn);
+            })(opts[i]);
+        }
+        c.classList.add('visible');
+    } catch(e) {}
+}
+
+function hideOptions() {
+    try {
+        var c = document.getElementById('optionsContainer');
+        c.innerHTML = '';
+        c.classList.remove('visible');
+    } catch(e) {}
+}
+
+function addTimeSeparator(time) {
+    if (!lastMessageTimeStr || !time) { lastMessageTimeStr = time; return; }
+    if (time.indexOf(':') === -1 || lastMessageTimeStr.indexOf(':') === -1) { lastMessageTimeStr = time; return; }
+    var lh = parseInt(lastMessageTimeStr.split(':')[0]);
+    var nh = parseInt(time.split(':')[0]);
+    if (!isNaN(lh) && !isNaN(nh) && nh !== lh) {
+        var sep = document.createElement('div');
+        sep.className = 'time-sep';
+        sep.textContent = time;
+        document.getElementById('messagesContainer').appendChild(sep);
+    }
+    lastMessageTimeStr = time;
+}
+
+function addMessage(sender, text, time, doSound) {
+    try {
+        var container = document.getElementById('messagesContainer');
+        var md = document.createElement('div');
+        messageCount++;
+        if (sender === 'system') {
+            md.className = 'msg-system';
+            md.innerHTML = text;
+        } else {
+            var isUser = sender === 'user';
+            var dt;
+            if (isUser) {
+                dt = getUserReplyTime();
+            } else {
+                dt = time || '';
+                if (dt && dt.indexOf(':') !== -1) lastMessageTimeStr = dt;
+            }
+            addTimeSeparator(dt);
+            md.className = 'msg ' + (isUser ? 'out' : 'in');
+            md.innerHTML = '<div>'+text+'</div><div class="msg-time">'+dt+(isUser?' <span class="read-check">✓✓</span>':'')+'</div>';
+            if (doSound) {
+                playSound(!isUser);
+                if (!isUser) doVibrate();
+            }
+        }
+        container.appendChild(md);
+        container.scrollTop = container.scrollHeight;
+    } catch(e) { console.error('addMessage error:', e); }
+}
+
+// =============================================
+// ПОКАЗ СЛЕДУЮЩЕГО СТЕЙДЖА (после выбора ответа)
+// Typing indicator показывается только ЗДЕСЬ,
+// т.е. после того как юзер уже ответил
+// =============================================
+function showNextStage(stageId) {
+    if (!currentScenario) return;
+    var sid = String(stageId);
+    var stage = currentScenario.stages[sid];
+    if (!stage) return;
+
+    // time_jump_vanya
+    if (sid === 'time_jump_vanya') {
+        var ov = document.getElementById('fadeOverlay');
+        document.getElementById('fadeText').textContent = 'спустя 2 месяца';
+        document.getElementById('fadeSub').textContent = 'ссоры, слёзы, обиды...';
+        ov.classList.add('show');
+        addTimeout(function() {
+            ov.classList.remove('show');
+            var qm = [
+                {sender:'vanya',text:'Ты меня больше не любишь?',time:'22:10'},
+                {sender:'user',text:'Отстань',time:'22:12'},
+                {sender:'vanya',text:'Я так устал от этого 😢',time:'18:30'},
+                {sender:'user',text:'Я тоже',time:'18:33'},
+                {sender:'vanya',text:'Может, нам поговорить?',time:'15:20'},
+                {sender:'user',text:'Не о чем говорить',time:'15:23'},
+                {sender:'vanya',text:'Прости меня...',time:'20:45'},
+                {sender:'user',text:'...',time:'20:47'}
+            ];
+            for (var i=0;i<qm.length;i++) {
+                lastMessageTimeStr = qm[i].time;
+                addMessage(qm[i].sender, qm[i].text, qm[i].time, false);
+            }
+            currentStage = '9';
+            addTimeout(function(){
+                var s9 = currentScenario.stages['9'];
+                if (s9) {
+                    showTyping();
+                    document.getElementById('convStatus').textContent = 'печатает...';
+                    addTimeout(function() {
+                        hideTyping();
+                        document.getElementById('convStatus').textContent = 'онлайн';
+                        lastMessageTimeStr = s9.time;
+                        addMessage(s9.sender, s9.text, s9.time, true);
+                        if (s9.options && s9.options.length > 0) showOptions(s9.options);
+                    }, 1500);
+                }
+            }, 1000);
+        }, 2500);
+        return;
+    }
+
+    if (sid === 'final_vlad') {
+        addMessage('system', stage.text, '', false);
+        completedVlad = true; lastCompletedPerson = 'vlad';
+        unlockAchievement('completed_vlad');
+        addTimeout(function(){ showScreen('congratsScreen'); }, 3000);
+        return;
+    }
+    if (sid === 'final_vanya') {
+        addMessage('system', stage.text, '', false);
+        completedVanya = true; lastCompletedPerson = 'vanya';
+        unlockAchievement('completed_vanya');
+        addTimeout(function(){ showScreen('congratsScreen'); }, 3000);
+        return;
+    }
+
+    if (sid === 'bad_end') {
+        var nm = currentChat && currentChat.id === 'vlad' ? 'Влад' : 'Вано';
+        document.getElementById('blockMessage').textContent = nm + ' тебя бросил 💔';
+        addTimeout(function(){ showScreen('blockScreen'); }, 1500);
+        return;
+    }
+
+    // Эпилог: autoNext
+    if (stage.autoNext) {
+        addMessage('system', stage.text, '', false);
+        addTimeout(function() {
+            currentStage = stage.autoNext;
+            showNextStage(stage.autoNext);
+        }, 2000);
+        return;
+    }
+
+    // Эпилог: isLoop — анимация часов
+    if (stage.isLoop) {
+        dreamLoopCount++;
+        showClockRewind();
+        addMessage('system', '🔄 Цикл сна повторяется... Попытка ' + dreamLoopCount, '', false);
+        dreamTimeCurrent = '03:14';
+        lastMessageTimeStr = dreamTimeCurrent;
+        if (dreamLoopCount >= 2) {
+            addTimeout(function(){ currentStage='dreamFinal'; showNextStage('dreamFinal'); }, 2500);
+        } else {
+            addTimeout(function(){ currentStage='dream2'; showNextStage('dream2'); }, 2500);
+        }
+        return;
+    }
+
+    // Эпилог: isEnd
+    if (stage.isEnd) {
+        addMessage('system', stage.text, '', false);
+        unlockAchievement('epilogue');
+        for (var i=0;i<20;i++) { (function(j){ addTimeout(function(){ createHeart(); }, j*150); })(i); }
+        addTimeout(function(){ goToMainMenu(); }, 5000);
+        return;
+    }
+
+    // ОБЫЧНЫЙ СТЕЙДЖ: typing → сообщение → кнопки
+    document.getElementById('convStatus').textContent = 'печатает...';
+    showTyping();
+    var delay = 1000 + Math.random() * 1000;
+
+    addTimeout(function() {
+        hideTyping();
+        document.getElementById('convStatus').textContent = 'онлайн';
+        var stageTime = stage.time || dreamTimeCurrent || '';
+        lastMessageTimeStr = stageTime;
+        addMessage(stage.sender, stage.text, stageTime, true);
+        if (stage.options && stage.options.length > 0) {
+            showOptions(stage.options);
+        }
+    }, delay);
+}
+
+// =============================================
+// ОБРАБОТКА ВЫБОРА
+// =============================================
+function handleOption(opt) {
+    try {
+        var replyTime = getUserReplyTime();
+        addMessage('user', opt.text, replyTime, false);
+        playSound(false);
+        loveLevel = Math.min(100, Math.max(0, loveLevel + (opt.love || 0)));
+        updateLoveDisplay();
+
+        if (loveLevel <= 0 && !isDreamMode) {
+            var name = currentChat && currentChat.id === 'vlad' ? 'Влад' : (currentChat && currentChat.id === 'vanya' ? 'Вано' : 'Он');
+            document.getElementById('blockMessage').textContent = name + ' тебя бросил 💔';
+            unlockAchievement('love_min');
+            addTimeout(function(){ showScreen('blockScreen'); }, 1500);
+            return;
+        }
+
+        if (!isDreamMode && loveLevel < 40 && loveLevel > 0 && currentChat && currentChat.pinned && currentSadMessages.length > 0 && Math.random() < 0.3) {
+            var idx = Math.floor(Math.random() * currentSadMessages.length);
+            var sKey = currentChat.id === 'vlad' ? 'vlad' : 'vanya';
+            var sadTime = addMinutes(lastMessageTimeStr || '12:00', 2);
+            addTimeout(function(){
+                lastMessageTimeStr = sadTime;
+                addMessage(sKey, currentSadMessages[idx], sadTime, true);
+            }, 500);
+        }
+
+        var next = opt.next;
+        if (!next) return;
+
+        if (next === 'bad_end') {
+            currentStage = 'bad_end';
+            showNextStage('bad_end');
+        } else if (next === 'gurich_start') {
+            isGurichMode = true;
+            currentScenario = gurichScenario;
+            currentStage = 'gurich1';
+            document.getElementById('convName').textContent = gurichScenario.name;
+            document.getElementById('convAvatar').innerHTML = gurichScenario.avatar;
+            document.getElementById('messagesContainer').innerHTML = '';
+            lastMessageTimeStr = null;
+            // Первое сообщение Гурыча — сразу без typing
+            var gs = gurichScenario.stages['gurich1'];
+            lastMessageTimeStr = gs.time;
+            addMessage(gs.sender, gs.text, gs.time, true);
+            if (gs.options && gs.options.length > 0) showOptions(gs.options);
+        } else if (next === 'back_to_vika') {
+            isGurichMode = false;
+            currentScenario = vladScenario;
+            currentStage = 'final_vlad';
+            document.getElementById('convName').textContent = vladScenario.name;
+            document.getElementById('convAvatar').innerHTML = profiles.vlad.avatar;
+            document.getElementById('messagesContainer').innerHTML = '';
+            lastMessageTimeStr = null;
+            showNextStage('final_vlad');
+        } else {
+            currentStage = next;
+            showNextStage(next);
+        }
+    } catch(e) { console.error('handleOption error:', e); }
+}
+
+// =============================================
+// ЭПИЛОГ
+// =============================================
+function startDreamEpilogue() {
+    if (!lastCompletedPerson) {
+        alert('Сначала пройди сюжет до конца!');
+        return;
+    }
+    clearAllPending();
+    dreamLoopCount = 0;
+    loveLevel = 50;
+    isDreamMode = true;
+    dreamTimeCurrent = '03:14';
+    lastMessageTimeStr = '03:14';
+
+    var scenario = getDreamScenario(lastCompletedPerson);
+    currentScenario = scenario;
+    currentStage = 'dream1';
+
+    var ov = document.getElementById('fadeOverlay');
+    document.getElementById('fadeText').textContent = '🌙 Ночь... Ты засыпаешь...';
+    document.getElementById('fadeSub').textContent = '13 марта 2026';
+    ov.classList.add('show');
+
+    addTimeout(function() {
+        ov.classList.remove('show');
+
+        document.getElementById('convName').textContent = scenario.name;
+        document.getElementById('convAvatar').innerHTML = scenario.avatar;
+        document.getElementById('convStatus').textContent = 'спит...';
+        document.getElementById('messagesContainer').innerHTML = '';
+        document.getElementById('optionsContainer').innerHTML = '';
+        document.getElementById('optionsContainer').classList.remove('visible');
+        document.getElementById('typingIndicator').classList.remove('visible');
+        document.getElementById('loveMeterWrap').style.display = 'flex';
+        updateLoveDisplay();
+
+        showScreen('conversationScreen');
+
+        // dream1 — системное, потом dream2
+        addMessage('system', scenario.stages['dream1'].text, '', false);
+        addTimeout(function(){
+            showNextStage('dream2');
+        }, 2000);
+    }, 2500);
+}
+
+// =============================================
+// ПРОФИЛЬ ДРУГОГО
+// =============================================
+function openProfile(id) {
+    try {
+        var prof = profiles[id];
+        if (!prof) return;
+        previousScreen = null;
+        var screens = document.querySelectorAll('.screen');
+        for (var i=0;i<screens.length;i++) {
+            if (!screens[i].classList.contains('hidden')) previousScreen = screens[i].id;
+        }
+        if (!previousScreen) previousScreen = 'chatsScreen';
+        document.getElementById('profileAvatar').innerHTML = prof.avatar;
+        document.getElementById('profileName').textContent = prof.name;
+        document.getElementById('profileStatus').textContent = prof.lastSeen;
+        document.getElementById('profPhotos').textContent = prof.photos || 0;
+        document.getElementById('profMsgs').textContent = prof.msgs || 0;
+        document.getElementById('profDays').textContent = prof.days || 0;
+        var mutualDiv = document.getElementById('profileMutual');
+        var badges = [];
+        if (id === 'vlad') badges = ['💍 Были вместе','📸 12 общих фото'];
+        else if (id === 'vanya') badges = ['💝 Были вместе','📸 5 общих фото'];
+        else if (id === 'artem') badges = ['🎸 Музыкант'];
+        else if (id === 'amir') badges = ['🎢 Вместе на белке'];
+        else if (id === 'strelets') badges = ['🏹 Охотник'];
+        var bh = '';
+        for (var i=0;i<badges.length;i++) bh += '<span class="mutual-badge">'+badges[i]+'</span>';
+        mutualDiv.innerHTML = bh;
+        document.getElementById('profileInfo').innerHTML = '<div class="profile-info-row"><span class="label">Телефон</span><span class="value">'+prof.phone+'</span></div><div class="profile-info-row"><span class="label">Username</span><span class="value">@'+prof.username+'</span></div><div class="profile-info-row"><span class="label">Bio</span><span class="value">'+(prof.bio||'—')+'</span></div><div class="profile-info-row"><span class="label">ДР</span><span class="value">'+prof.birthday+'</span></div><div class="profile-info-row"><span class="label">Последний визит</span><span class="value">'+prof.lastSeen+'</span></div>';
+        var giftsGrid = document.getElementById('profileGifts');
+        var gifts = prof.gifts || [];
+        var sentGifts = profileGiftsData[id] || [];
+        var allGifts = gifts.concat(sentGifts);
+        if (allGifts.length === 0) giftsGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:10px;font-size:13px;">Нет подарков</div>';
+        else { var gh=''; for(var i=0;i<allGifts.length;i++) gh+='<div class="gift-item"><div class="gift-emoji">'+allGifts[i]+'</div></div>'; giftsGrid.innerHTML=gh; }
+        showScreen('profileScreen');
+    } catch(e) {}
+}
+
+function sendGiftToProfile() {
+    var giftOptions = ['🌹','💍','🧸','🍫','💎','🎸','🎵','☕','🍕','🎡','🏹','💐','🥂','🎂','🌟'];
+    var gift = giftOptions[Math.floor(Math.random()*giftOptions.length)];
+    var targetId = null;
+    var nm = document.getElementById('profileName').textContent;
+    var pkeys = Object.keys(profiles);
+    for (var i=0;i<pkeys.length;i++) {
+        if (profiles[pkeys[i]].name === nm) { targetId = pkeys[i]; break; }
+    }
+    if (targetId) {
+        if (!profileGiftsData[targetId]) profileGiftsData[targetId] = [];
+        profileGiftsData[targetId].push(gift);
+        try { localStorage.setItem('profileGifts', JSON.stringify(profileGiftsData)); } catch(e) {}
+        var all = (profiles[targetId].gifts||[]).concat(profileGiftsData[targetId]);
+        var gh = '';
+        for (var i=0;i<all.length;i++) gh += '<div class="gift-item"><div class="gift-emoji">'+all[i]+'</div></div>';
+        document.getElementById('profileGifts').innerHTML = gh;
+    }
+    unlockAchievement('gift_sent');
+    showToast('🎁','Подарок отправлен!','Ты подарил(а) '+gift);
+    doVibrate();
+}
+
+function hideProfile() {
+    if (previousScreen) showScreen(previousScreen);
+    else backToChats();
+}
+
+// =============================================
+// ГАЛЕРЕЯ
+// =============================================
+function openGallery() {
+    unlockAchievement('gallery_opened');
+    var title = document.getElementById('galleryTitle');
+    var images = document.getElementById('galleryImages');
+    if (currentUser === 'vika') {
+        title.textContent = 'Галерея — Вика';
+        images.innerHTML = '<div class="gallery-card"><div class="gallery-card-emoji">🍆</div><div class="gallery-card-text">хуй владика</div></div><div class="gallery-card"><div class="gallery-card-emoji">🍆</div><div class="gallery-card-text">хуй владика</div></div><div class="gallery-card"><div class="gallery-card-emoji">🍆</div><div class="gallery-card-text">хуй владика</div></div><div class="gallery-card"><div class="gallery-card-emoji">🌅</div><div class="gallery-card-text">закат</div></div>';
+    } else {
+        title.textContent = 'Галерея — Юля';
+        images.innerHTML = '<div class="gallery-card"><div class="gallery-card-emoji">🍆</div><div class="gallery-card-text">хуй вани</div></div><div class="gallery-card"><div class="gallery-card-emoji">🌸</div><div class="gallery-card-text">цветочки</div></div>';
+    }
+    showScreen('galleryScreen');
+}
+
+// =============================================
+// МИНИ-ИГРА
+// =============================================
+function openMiniGame() {
+    showScreen('miniGameScreen');
+    document.getElementById('gameBest').textContent = gameBest;
+    resetGame();
+}
+
+function resetGame() {
+    gameScore = 0; gameCombo = 1; gameTimeLeft = 30; gameRunning = false; bombsHit = 0;
+    document.getElementById('gameScore').textContent = '0';
+    document.getElementById('gameCombo').textContent = 'x1';
+    document.getElementById('gameTimer').textContent = '30';
+    document.getElementById('gameBest').textContent = gameBest;
+    document.getElementById('gameField').innerHTML = '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:16px;"><div style="font-size:64px;">❤️</div><div style="font-size:18px;font-weight:700;">Лови сердечки!</div><div style="font-size:14px;color:var(--text-muted);">❤️ = +1 очко • 💣 = -5 очков</div><button class="btn btn-primary" onclick="startGameRound()">▶ Начать</button></div>';
+}
+
+function stopMiniGame() {
+    gameRunning = false;
+    if (gameInterval) { clearInterval(gameInterval); gameInterval = null; }
+    if (gameSpawnInterval) { clearInterval(gameSpawnInterval); gameSpawnInterval = null; }
+}
+
+function startGameRound() {
+    gameScore = 0; gameCombo = 1; gameTimeLeft = 30; gameRunning = true; bombsHit = 0;
+    document.getElementById('gameScore').textContent = '0';
+    document.getElementById('gameCombo').textContent = 'x1';
+    document.getElementById('gameTimer').textContent = '30';
+    document.getElementById('gameField').innerHTML = '';
+    gameInterval = setInterval(function() {
+        gameTimeLeft--;
+        document.getElementById('gameTimer').textContent = gameTimeLeft;
+        if (gameTimeLeft <= 0) endGame();
+    }, 1000);
+    spawnGameObj();
+    gameSpawnInterval = setInterval(function() { if (gameRunning) spawnGameObj(); }, 800);
+}
+
+function spawnGameObj() {
+    if (!gameRunning) return;
+    var field = document.getElementById('gameField');
+    var isBomb = Math.random() < 0.25;
+    var obj = document.createElement('div');
+    obj.className = 'game-obj';
+    if (isBomb) { obj.textContent = '💣'; obj.setAttribute('data-type', 'bomb'); }
+    else { var hearts = ['❤️','💖','💕','💗','💓','💘','💝']; obj.textContent = hearts[Math.floor(Math.random()*hearts.length)]; obj.setAttribute('data-type', 'heart'); }
+    obj.style.left = Math.random() * 85 + '%';
+    var fallDuration = 2 + Math.random() * 1.5;
+    obj.style.animationDuration = fallDuration + 's';
+    obj.onclick = function(e) {
+        e.preventDefault(); e.stopPropagation();
+        if (!gameRunning) return;
+        var type = obj.getAttribute('data-type');
+        var rect = obj.getBoundingClientRect();
+        var fieldRect = field.getBoundingClientRect();
+        if (type === 'heart') {
+            gameScore += gameCombo;
+            gameCombo = Math.min(gameCombo + 1, 5);
+            document.getElementById('gameScore').textContent = gameScore;
+            document.getElementById('gameCombo').textContent = 'x'+gameCombo;
+            var combo = document.createElement('div');
+            combo.className = 'game-combo';
+            combo.textContent = '+'+gameCombo;
+            combo.style.left = (rect.left - fieldRect.left) + 'px';
+            combo.style.top = (rect.top - fieldRect.top) + 'px';
+            field.appendChild(combo);
+            setTimeout(function(){try{combo.remove();}catch(e){}}, 800);
+            doVibrate();
+        } else {
+            gameScore = Math.max(0, gameScore - 5);
+            gameCombo = 1; bombsHit++;
+            document.getElementById('gameScore').textContent = gameScore;
+            document.getElementById('gameCombo').textContent = 'x1';
+            var minus = document.createElement('div');
+            minus.className = 'game-combo';
+            minus.textContent = '-5';
+            minus.style.color = '#e74c3c';
+            minus.style.left = (rect.left - fieldRect.left) + 'px';
+            minus.style.top = (rect.top - fieldRect.top) + 'px';
+            field.appendChild(minus);
+            setTimeout(function(){try{minus.remove();}catch(e){}}, 800);
+            try { if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error'); else if (navigator.vibrate) navigator.vibrate(200); } catch(e) {}
+            if (bombsHit >= 3) unlockAchievement('bomber');
+        }
+        try { obj.remove(); } catch(e) {}
+    };
+    field.appendChild(obj);
+    setTimeout(function() {
+        if (obj.parentNode) {
+            if (obj.getAttribute('data-type') === 'heart') { gameCombo = 1; document.getElementById('gameCombo').textContent = 'x1'; }
+            try { obj.remove(); } catch(e) {}
+        }
+    }, fallDuration * 1000);
+}
+
+function endGame() {
+    gameRunning = false;
+    if (gameInterval) { clearInterval(gameInterval); gameInterval = null; }
+    if (gameSpawnInterval) { clearInterval(gameSpawnInterval); gameSpawnInterval = null; }
+    if (gameScore > gameBest) { gameBest = gameScore; try { localStorage.setItem('gameBest', gameBest); } catch(e) {} document.getElementById('gameBest').textContent = gameBest; }
+    var gp = parseInt(localStorage.getItem('gamesPlayed')||'0');
+    try { localStorage.setItem('gamesPlayed', String(gp+1)); } catch(e) {}
+    if (gameScore >= 15) unlockAchievement('mini_game');
+    var field = document.getElementById('gameField');
+    var overlay = document.createElement('div');
+    overlay.className = 'game-over-overlay';
+    overlay.innerHTML = '<div style="font-size:48px;margin-bottom:16px;">'+(gameScore>=15?'🏆':'🎮')+'</div><div style="font-size:28px;font-weight:900;color:var(--text-primary);margin-bottom:8px;">Счёт: '+gameScore+'</div>'+(gameScore>=gameBest && gameScore>0?'<div style="font-size:16px;color:var(--yellow);font-weight:700;margin-bottom:16px;">🎉 Новый рекорд!</div>':'<div style="font-size:14px;color:var(--text-muted);margin-bottom:16px;">Рекорд: '+gameBest+'</div>')+'<button class="btn btn-primary" onclick="this.parentNode.remove();startGameRound();">🔄 Ещё раз</button>';
+    field.appendChild(overlay);
+}
+
+// =============================================
+// ЧАСТИЦЫ
+// =============================================
+function createParticles() {
+    var c = document.getElementById('particles');
+    c.innerHTML = '';
+    for (var i=0;i<25;i++) {
+        var p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random()*100+'%';
+        p.style.top = Math.random()*100+'%';
+        p.style.animationDelay = Math.random()*8+'s';
+        p.style.animationDuration = (8+Math.random()*8)+'s';
+        var sz = (1+Math.random()*2)+'px';
+        p.style.width = sz; p.style.height = sz;
+        c.appendChild(p);
+    }
+}
+createParticles();
+
+// =============================================
+// СТАРТ
+// =============================================
+applyTheme();
+updateSettingsUI();
+goToMainMenu();
+
+console.log('User ID:', userId);
+console.log('App v30.0 started');
+</script>
+</body>
+    </html>
